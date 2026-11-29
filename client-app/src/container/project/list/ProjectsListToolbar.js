@@ -8,7 +8,7 @@ const ProjectsListToolbar = props => {
     const navigate = useNavigate();
 
     const newProject = () => {
-        navigate('/project/nieuw');
+        navigate(props.isEnergyCommunity ? '/energiegemeenschappen/nieuw' : '/project/nieuw');
     };
 
     const { permissions = {} } = props;
@@ -19,12 +19,16 @@ const ProjectsListToolbar = props => {
             <div className="col-md-4">
                 <div className="btn-group" role="group">
                     <ButtonIcon iconName={'arrowLeft'} onClickAction={() => navigate(-1)} />
-                    {permissions.manageProject && <ButtonIcon iconName={'plus'} onClickAction={newProject} />}
+                    {(permissions.manageProject || permissions.manageEnergyCommunity) && (
+                        <ButtonIcon iconName={'plus'} onClickAction={newProject} />
+                    )}
                     <ButtonIcon iconName={'refresh'} onClickAction={props.resetProjectFilters} />
                 </div>
             </div>
             <div className="col-md-4">
-                <h3 className="text-center table-title">Projecten</h3>
+                <h3 className="text-center table-title">
+                    {props.isEnergyCommunity ? 'Energiegemeenschappen' : 'Projecten'}
+                </h3>
             </div>
             <div className="col-md-4">
                 <div className="pull-right">Resultaten: {meta.total || 0}</div>

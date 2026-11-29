@@ -577,6 +577,15 @@ const AppRoutes = () => {
                         <Route path="product/:id" element={<ProductDetailsApp />} />
                         /* Project */
                         <Route path="project/nieuw" element={<ProjectNewApp />} />
+                        /* Project EG */
+                        <Route
+                            path="energiegemeenschappen/nieuw"
+                            element={
+                                <PermissionWrapper requiredPermission="menuEnergyCommunities">
+                                    <ProjectNewApp />
+                                </PermissionWrapper>
+                            }
+                        />
                         <Route
                             path="project/opbrengst/nieuw/:projectId/:categoryId"
                             element={<ProjectRevenueNewApp />}
@@ -608,8 +617,30 @@ const AppRoutes = () => {
                         />
                         <Route path="project/preview-rapportage" element={<ParticipantReportCreateApp />} />
                         <Route path="project/:id" element={<ProjectGeneralApp />} />
-                        <Route path="projecten" element={<ProjectsListApp />} />
-                        <Route path="projecten/:filter/:value" element={<ProjectsListApp />} />
+                        <Route
+                            path="projecten"
+                            element={
+                                <PermissionWrapper requiredPermission="menuProjects">
+                                    <ProjectsListApp />
+                                </PermissionWrapper>
+                            }
+                        />
+                        <Route
+                            path="energiegemeenschappen"
+                            element={
+                                <PermissionWrapper requiredPermission="menuEnergyCommunities">
+                                    <ProjectsListApp />
+                                </PermissionWrapper>
+                            }
+                        />
+                        <Route
+                            path="projecten/:filter/:value"
+                            element={
+                                <PermissionWrapper requiredPermission="menuProjects">
+                                    <ProjectsListApp />
+                                </PermissionWrapper>
+                            }
+                        />
                         <Route path="deelnemers" element={<ParticipantListApp />} />
                         <Route
                             path="project/deelnemer/:participationId/overdragen"

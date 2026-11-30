@@ -64,13 +64,15 @@ export default {
         });
     },
 
-    getExcel: ({ filters, sorts, type }) => {
+    getExcel: ({ filters, sorts, type, dateBegin, dateEnd }) => {
         const requestUrl = `${getApiUrl()}/api/quotation-request/excel/` + type;
 
         return getAxiosInstance().get(requestUrl, {
             params: {
                 filters: JSON.stringify(filters),
                 sorts: JSON.stringify(sorts),
+                ...(dateBegin ? { dateBegin } : {}),
+                ...(dateEnd ? { dateEnd } : {}),
             },
             responseType: 'blob',
         });

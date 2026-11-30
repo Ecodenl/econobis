@@ -148,9 +148,18 @@ class QuotationRequestController extends ApiController
 
         switch($type) {
             case 'spuk-lai':
+                $request = request();
+                $data = $request->validate([
+                    'dateBegin' => 'required|date',
+                    'dateEnd' => 'required|date|after_or_equal:dateBegin',
+                ]);
+
+                $dateBegin = Carbon::parse($data['dateBegin'])->format('Y-m-d');
+                $dateEnd = Carbon::parse($data['dateEnd'])->format('Y-m-d');
+
                 $addresses = Address::whereHas('housingFile')->get();
                 $addressExcelHelper = new AddressSpukLaiExcelHelper($addresses);
-                return $addressExcelHelper->downloadSpukLaiExcel();
+                return $addressExcelHelper->downloadSpukLaiExcel($dateBegin, $dateEnd);
             default:
                 return null;
         }

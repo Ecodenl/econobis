@@ -24,7 +24,7 @@ class AddressSpukLaiExcelHelper
         $this->addresses = $addresses;
     }
 
-    public function downloadSpukLaiExcel(string $dateBegin = '2025-01-01', string $dateEnd = '2025-12-31')
+    public function downloadSpukLaiExcel(string $dateBegin, string $dateEnd)
     {
         if ($this->addresses->count() === 0) {
             abort(403, 'Geen adressen aanwezig in selectie');

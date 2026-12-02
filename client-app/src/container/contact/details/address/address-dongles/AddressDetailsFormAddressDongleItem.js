@@ -7,8 +7,10 @@ import { fetchContactDetails, updateStateAddressDongle } from '../../../../../ac
 import AddressDetailsFormAddressDongleView from './AddressDetailsFormAddressDongleView';
 import AddressDetailsFormAddressDongleDelete from './AddressDetailsFormAddressDongleDelete';
 import { isEqual } from 'lodash';
+import moment from 'moment/moment';
 import AddressDetailsFormAddressDongleEdit from './AddressDetailsFormAddressDongleEdit';
 import AddressDongleAPI from '../../../../../api/contact/AddressDongleAPI';
+moment.locale('nl');
 
 class AddressDetailsFormAddressDongleItem extends Component {
     constructor(props) {
@@ -26,6 +28,8 @@ class AddressDetailsFormAddressDongleItem extends Component {
             address: { ...props.address },
             errors: {
                 typeReadOutId: false,
+                dateEnd: false,
+                dateReturn: false,
             },
         };
 
@@ -128,6 +132,24 @@ class AddressDetailsFormAddressDongleItem extends Component {
 
         if (validator.isEmpty(addressDongle.typeReadOutId + '')) {
             errors.typeReadOutId = true;
+            hasErrors = true;
+        }
+
+        if (
+            !validator.isEmpty(addressDongle.dateStart + '') &&
+            !validator.isEmpty(addressDongle.dateEnd + '') &&
+            moment(addressDongle.dateEnd).isBefore(moment(addressDongle.dateStart))
+        ) {
+            errors.dateEnd = true;
+            hasErrors = true;
+        }
+
+        if (
+            !validator.isEmpty(addressDongle.dateDelivery + '') &&
+            !validator.isEmpty(addressDongle.dateReturn + '') &&
+            moment(addressDongle.dateReturn).isBefore(moment(addressDongle.dateDelivery))
+        ) {
+            errors.dateReturn = true;
             hasErrors = true;
         }
 

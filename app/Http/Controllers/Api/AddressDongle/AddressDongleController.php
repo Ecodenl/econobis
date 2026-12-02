@@ -10,6 +10,7 @@ use App\Http\Resources\AddressDongle\FullAddressDongle;
 use App\Http\Resources\AddressDongle\GridAddressDongle;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 
 class AddressDongleController extends ApiController
 {
@@ -44,7 +45,17 @@ class AddressDongleController extends ApiController
             ->integer('energyId')->whenMissing(null)->onEmpty(null)->alias('energy_id')->next()
             ->date('dateSigned')->whenMissing(null)->onEmpty(null)->alias('date_signed')->next()
             ->date('dateStart')->whenMissing(null)->onEmpty(null)->alias('date_start')->next()
-            ->date('dateEnd')->whenMissing(null)->onEmpty(null)->alias('date_end')->next()
+            ->date('dateEnd')->whenMissing(null)->onEmpty(null)->validate([
+                'nullable',
+                'date',
+                Rule::when(fn($input) => filled($input->dateStart), 'after_or_equal:dateStart'),
+            ])->alias('date_end')->next()
+            ->date('dateDelivery')->whenMissing(null)->onEmpty(null)->validate('nullable|date')->alias('date_delivery')->next()
+            ->date('dateReturn')->whenMissing(null)->onEmpty(null)->validate([
+                'nullable',
+                'date',
+                Rule::when(fn($input) => filled($input->dateDelivery), 'after_or_equal:dateDelivery'),
+            ])->alias('date_return')->next()
             ->get();
 
         $addressDongle = new AddressDongle();
@@ -67,7 +78,17 @@ class AddressDongleController extends ApiController
             ->integer('energyId')->whenMissing(null)->onEmpty(null)->alias('energy_id')->next()
             ->date('dateSigned')->whenMissing(null)->onEmpty(null)->alias('date_signed')->next()
             ->date('dateStart')->whenMissing(null)->onEmpty(null)->alias('date_start')->next()
-            ->date('dateEnd')->whenMissing(null)->onEmpty(null)->alias('date_end')->next()
+            ->date('dateEnd')->whenMissing(null)->onEmpty(null)->validate([
+                'nullable',
+                'date',
+                Rule::when(fn($input) => filled($input->dateStart), 'after_or_equal:dateStart'),
+            ])->alias('date_end')->next()
+            ->date('dateDelivery')->whenMissing(null)->onEmpty(null)->validate('nullable|date')->alias('date_delivery')->next()
+            ->date('dateReturn')->whenMissing(null)->onEmpty(null)->validate([
+                'nullable',
+                'date',
+                Rule::when(fn($input) => filled($input->dateDelivery), 'after_or_equal:dateDelivery'),
+            ])->alias('date_return')->next()
             ->get();
 
         $addressDongle->fill($data);

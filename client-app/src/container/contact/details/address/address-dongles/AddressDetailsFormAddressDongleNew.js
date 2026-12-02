@@ -11,6 +11,8 @@ import Panel from '../../../../../components/panel/Panel';
 import PanelBody from '../../../../../components/panel/PanelBody';
 import InputDate from '../../../../../components/form/InputDate';
 import validator from 'validator';
+import moment from 'moment/moment';
+moment.locale('nl');
 
 class AddressDetailsFormAddressDongleNew extends Component {
     constructor(props) {
@@ -25,10 +27,14 @@ class AddressDetailsFormAddressDongleNew extends Component {
                 dateStart: '',
                 typeDongleId: '',
                 dateEnd: '',
+                dateDelivery: '',
+                dateReturn: '',
                 energyId: '',
             },
             errors: {
                 typeReadOutId: false,
+                dateEnd: false,
+                dateReturn: false,
             },
         };
 
@@ -87,6 +93,24 @@ class AddressDetailsFormAddressDongleNew extends Component {
             hasErrors = true;
         }
 
+        if (
+            !validator.isEmpty(addressDongle.dateStart + '') &&
+            !validator.isEmpty(addressDongle.dateEnd + '') &&
+            moment(addressDongle.dateEnd).isBefore(moment(addressDongle.dateStart))
+        ) {
+            errors.dateEnd = true;
+            hasErrors = true;
+        }
+
+        if (
+            !validator.isEmpty(addressDongle.dateDelivery + '') &&
+            !validator.isEmpty(addressDongle.dateReturn + '') &&
+            moment(addressDongle.dateReturn).isBefore(moment(addressDongle.dateDelivery))
+        ) {
+            errors.dateReturn = true;
+            hasErrors = true;
+        }
+
         this.setState({ ...this.state, errors: errors });
 
         // If no errors send form
@@ -118,6 +142,8 @@ class AddressDetailsFormAddressDongleNew extends Component {
             dateStart,
             typeDongleId,
             dateEnd,
+            dateDelivery,
+            dateReturn,
             energyId,
         } = this.state.addressDongle;
 
@@ -182,6 +208,25 @@ class AddressDetailsFormAddressDongleNew extends Component {
                                 name="dateEnd"
                                 value={dateEnd}
                                 onChangeAction={this.handleInputChangeDate}
+                                error={this.state.errors.dateEnd}
+                                errorMessage={'Eind datum mag niet voor start datum liggen.'}
+                            />
+                        </div>
+
+                        <div className="row">
+                            <InputDate
+                                label={'Datum uitlevering'}
+                                name="dateDelivery"
+                                value={dateDelivery}
+                                onChangeAction={this.handleInputChangeDate}
+                            />
+                            <InputDate
+                                label={'Datum retour'}
+                                name="dateReturn"
+                                value={dateReturn}
+                                onChangeAction={this.handleInputChangeDate}
+                                error={this.state.errors.dateReturn}
+                                errorMessage={'Datum retour mag niet voor datum uitlevering liggen.'}
                             />
                         </div>
 

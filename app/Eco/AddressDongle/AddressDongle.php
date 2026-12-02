@@ -14,9 +14,11 @@ class AddressDongle extends Model
         'date_signed' => 'date',
         'date_start' => 'date',
         'date_end' => 'date',
+        'date_delivery' => 'date',
+        'date_return' => 'date',
     ];
 
-    protected $fillable = ['address_id', 'type_read_out_id','mac_number','type_dongle_id','energy_id','date_signed','date_start','date_end'];
+    protected $fillable = ['address_id', 'type_read_out_id','mac_number','type_dongle_id','energy_id','date_signed','date_start','date_end','date_delivery','date_return'];
 
     use RevisionableTrait;
 

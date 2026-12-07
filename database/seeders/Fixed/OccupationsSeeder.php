@@ -44,13 +44,13 @@ class OccupationsSeeder extends Seeder
             ['code_ref' => 'volunteer', 'primary_occupation' => 'Vrijwilliger', 'secondary_occupation' => 'Vrijwilliger van', 'occupation_for_portal' => 0, 'is_active' => true],
             ['code_ref' => 'hoomdossier_key_user', 'primary_occupation' => 'Key user Hoomdossier', 'secondary_occupation' => 'Key user Hoomdossier', 'occupation_for_portal' => 0, 'is_active' => false],
             ['code_ref' => 'econobis_key_user', 'primary_occupation' => 'Key user Econobis', 'secondary_occupation' => 'Key user Econobis', 'occupation_for_portal' => 0, 'is_active' => false],
-            ['code_ref' => 'energie_id_key_user', 'primary_occupation' => 'Key user EnergieId', 'secondary_occupation' => 'Key user EnergieId', 'occupation_for_portal' => 0, 'is_active' => false],
             ['code_ref' => 'initiative_lead', 'primary_occupation' => 'Kar/voortrekker', 'secondary_occupation' => 'Kar/voortrekker van', 'occupation_for_portal' => 0, 'is_active' => true],
             ['code_ref' => 'board_chair', 'primary_occupation' => 'Voorzitter - Bestuur', 'secondary_occupation' => 'Voorzitter - Bestuur van', 'occupation_for_portal' => 0, 'is_active' => true],
             ['code_ref' => 'unknown_role', 'primary_occupation' => 'Rol onbekend', 'secondary_occupation' => 'Rol onbekend bij', 'occupation_for_portal' => 0, 'is_active' => true],
             ['code_ref' => 'working_group_member', 'primary_occupation' => 'Werkgroep lid', 'secondary_occupation' => 'Werkgroep lid bij', 'occupation_for_portal' => 0, 'is_active' => true],
             ['code_ref' => 'network', 'primary_occupation' => 'Netwerk', 'secondary_occupation' => 'Netwerk lid', 'occupation_for_portal' => 0, 'is_active' => true],
             ['code_ref' => 'vve_tenant', 'primary_occupation' => 'VvE huurder', 'secondary_occupation' => 'VvE huurder van', 'occupation_for_portal' => 0, 'is_active' => true],
+            ['code_ref' => 'energie_id_key_user', 'primary_occupation' => 'Key user EnergieId', 'secondary_occupation' => 'Key user EnergieId', 'occupation_for_portal' => 0, 'is_active' => false],
         ];
 
         foreach ($occupations as $occupation) {

@@ -15,6 +15,9 @@ const AddressDetailsFormAddressDongleEdit = props => {
 
     const typesDongle = props.typesDongle.filter(typeDongle => typeDongle.typeReadOutId == typeReadOutId);
 
+    const typeReadOut = props.typesReadOut.find(typeReadOut => typeReadOut.id == typeReadOutId);
+    const energyIdLabel = typeReadOut && typeReadOut.name === 'P4' ? 'Meternummer' : 'Koppeling Energie ID';
+
     return (
         <div>
             <form className="form-horizontal" onSubmit={props.handleSubmit}>
@@ -78,7 +81,7 @@ const AddressDetailsFormAddressDongleEdit = props => {
 
                         <div className="row">
                             <InputText
-                                label="Koppeling Energie ID"
+                                label={energyIdLabel}
                                 name="energyId"
                                 value={energyId}
                                 onChangeAction={props.handleInputChange}

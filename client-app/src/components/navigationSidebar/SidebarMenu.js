@@ -149,22 +149,18 @@ const SidebarMenu = ({ permissions, administrations, mailboxesInvalid, useDongle
                             </Link>
                         </NavText>
                     </Nav>
-                </Nav>
-            )}
-
-            {permissions.menuDataCleanup && (
-                <Nav id="data-cleanup">
-                    <NavIcon>
-                        <SvgIcon size={20} icon={ic_delete} />
-                    </NavIcon>
-                    <NavText>Opschonen</NavText>
-                    <Nav id="data-cleanup-participations">
-                        <NavText>
-                            <Link className="sidebar-link" to="data-opschonen-items">
-                                Items
-                            </Link>
-                        </NavText>
-                    </Nav>
+                    {permissions.menuDataCleanup && (
+                        <Nav id="data-cleanup">
+                            <NavIcon>
+                                <SvgIcon size={20} icon={ic_delete} />
+                            </NavIcon>
+                            <NavText>
+                                <Link className="sidebar-link" to="data-opschonen-items">
+                                    Opschonen
+                                </Link>
+                            </NavText>
+                        </Nav>
+                    )}
                 </Nav>
             )}
 

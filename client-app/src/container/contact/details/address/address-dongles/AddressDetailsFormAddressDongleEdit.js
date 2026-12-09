@@ -16,7 +16,9 @@ const AddressDetailsFormAddressDongleEdit = props => {
     const typesDongle = props.typesDongle.filter(typeDongle => typeDongle.typeReadOutId == typeReadOutId);
 
     const typeReadOut = props.typesReadOut.find(typeReadOut => typeReadOut.id == typeReadOutId);
-    const energyIdLabel = typeReadOut && typeReadOut.name === 'P4' ? 'Meternummer' : 'Koppeling Energie ID';
+    const macNumberLabel = typeReadOut && typeReadOut.name === 'P4' ? 'Meternummer' : 'Mac nummer';
+
+    const energyIdLabel = 'Koppeling Energie ID';
 
     return (
         <div>
@@ -45,7 +47,7 @@ const AddressDetailsFormAddressDongleEdit = props => {
 
                         <div className="row">
                             <InputText
-                                label="Mac nummer"
+                                label={macNumberLabel}
                                 name="macNumber"
                                 value={macNumber}
                                 onChangeAction={props.handleInputChange}

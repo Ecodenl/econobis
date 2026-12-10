@@ -151,9 +151,6 @@ const SidebarMenu = ({ permissions, administrations, mailboxesInvalid, useDongle
                     </Nav>
                     {permissions.menuDataCleanup && (
                         <Nav id="data-cleanup">
-                            <NavIcon>
-                                <SvgIcon size={20} icon={ic_delete} />
-                            </NavIcon>
                             <NavText>
                                 <Link className="sidebar-link" to="data-opschonen-items">
                                     Opschonen

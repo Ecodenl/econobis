@@ -11,7 +11,17 @@ import moment from 'moment/moment';
 moment.locale('nl');
 
 const AddressDetailsFormAddressDongleEdit = props => {
-    const { typeReadOutId, dateSigned, macNumber, dateStart, typeDongleId, dateEnd, energyId } = props.addressDongle;
+    const {
+        typeReadOutId,
+        dateSigned,
+        macNumber,
+        dateStart,
+        typeDongleId,
+        dateEnd,
+        dateDelivery,
+        dateReturn,
+        energyId,
+    } = props.addressDongle;
 
     const typesDongle = props.typesDongle.filter(typeDongle => typeDongle.typeReadOutId == typeReadOutId);
 
@@ -66,13 +76,32 @@ const AddressDetailsFormAddressDongleEdit = props => {
                                     onChangeAction={props.handleInputChange}
                                 />
                             ) : (
-                                <div class="form-group col-sm-6 ">&nbsp;</div>
+                                <div className="form-group col-sm-6 ">&nbsp;</div>
                             )}
                             <InputDate
                                 label={'Eind datum'}
                                 name="dateEnd"
                                 value={dateEnd}
                                 onChangeAction={props.handleInputChangeDate}
+                                error={props.errors.dateEnd}
+                                errorMessage={'Eind datum mag niet voor start datum liggen.'}
+                            />
+                        </div>
+
+                        <div className="row">
+                            <InputDate
+                                label={'Datum uitlevering'}
+                                name="dateDelivery"
+                                value={dateDelivery}
+                                onChangeAction={props.handleInputChangeDate}
+                            />
+                            <InputDate
+                                label={'Datum retour'}
+                                name="dateReturn"
+                                value={dateReturn}
+                                onChangeAction={props.handleInputChangeDate}
+                                error={props.errors.dateReturn}
+                                errorMessage={'Datum retour mag niet voor datum uitlevering liggen.'}
                             />
                         </div>
 

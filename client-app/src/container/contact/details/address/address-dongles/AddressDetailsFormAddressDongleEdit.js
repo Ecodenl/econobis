@@ -76,7 +76,7 @@ const AddressDetailsFormAddressDongleEdit = props => {
                                     onChangeAction={props.handleInputChange}
                                 />
                             ) : (
-                                <div class="form-group col-sm-6 ">&nbsp;</div>
+                                <div className="form-group col-sm-6 ">&nbsp;</div>
                             )}
                             <InputDate
                                 label={'Eind datum'}

@@ -369,8 +369,8 @@ function CooperationDetailsFormEdit({ formData, toggleEdit, updateResult, fetchS
                                     />
                                 )}
                                 {values.createContactsForReportTableInProgress == true && (
-                                    <span class="form-group col-sm-6">
-                                        <span class="form-group col-sm-12" style={{ color: '#e64a4a' }}>
+                                    <span className="form-group col-sm-6">
+                                        <span className="form-group col-sm-12" style={{ color: '#e64a4a' }}>
                                             Report tabel wordt momenteel bijgewerkt…
                                         </span>
                                     </span>

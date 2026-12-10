@@ -8,8 +8,6 @@ use App\Http\Controllers\Api\ApiController;
 use App\Http\RequestQueries\AddressDongle\Grid\RequestQuery;
 use App\Http\Resources\AddressDongle\FullAddressDongle;
 use App\Http\Resources\AddressDongle\GridAddressDongle;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class AddressDongleController extends ApiController

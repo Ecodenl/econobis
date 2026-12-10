@@ -18,7 +18,7 @@ const AddressDetailsFormAddressDongleView = props => {
             onMouseLeave={() => props.onLineLeave()}
         >
             <div onClick={props.openEdit}>
-                <div className="col-sm-2">
+                <div className="col-sm-1">
                     <GetNameByIdHelper id={typeReadOutId} items={props.typesReadOut} />
                 </div>
                 <div className="col-sm-2">
@@ -27,7 +27,7 @@ const AddressDetailsFormAddressDongleView = props => {
                 <div className="col-sm-2">{dateStart ? moment(dateStart).format('L') : 'Onbekend'}</div>
                 <div className="col-sm-2">{dateEnd ? moment(dateEnd).format('L') : 'Onbekend'}</div>
                 <div className="col-sm-2">{dateDelivery ? moment(dateDelivery).format('L') : 'Onbekend'}</div>
-                <div className="col-sm-1">{dateReturn ? moment(dateReturn).format('L') : 'Onbekend'}</div>
+                <div className="col-sm-2">{dateReturn ? moment(dateReturn).format('L') : 'Onbekend'}</div>
             </div>
             <div className="col-sm-1">
                 {props.showActionButtons && props.addressDongleNewOrEditOpen == false ? (

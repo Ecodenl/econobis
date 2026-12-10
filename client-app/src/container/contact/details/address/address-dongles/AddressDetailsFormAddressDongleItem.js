@@ -136,18 +136,18 @@ class AddressDetailsFormAddressDongleItem extends Component {
         }
 
         if (
-            !validator.isEmpty(addressDongle.dateStart + '') &&
-            !validator.isEmpty(addressDongle.dateEnd + '') &&
-            moment(addressDongle.dateEnd).isBefore(moment(addressDongle.dateStart))
+            addressDongle.dateStart &&
+            addressDongle.dateEnd &&
+            moment(addressDongle.dateEnd).isBefore(moment(addressDongle.dateStart), 'day')
         ) {
             errors.dateEnd = true;
             hasErrors = true;
         }
 
         if (
-            !validator.isEmpty(addressDongle.dateDelivery + '') &&
-            !validator.isEmpty(addressDongle.dateReturn + '') &&
-            moment(addressDongle.dateReturn).isBefore(moment(addressDongle.dateDelivery))
+            addressDongle.dateDelivery &&
+            addressDongle.dateReturn &&
+            moment(addressDongle.dateReturn).isBefore(moment(addressDongle.dateDelivery), 'day')
         ) {
             errors.dateReturn = true;
             hasErrors = true;

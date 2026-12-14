@@ -26,6 +26,25 @@ const ProjectsListFilter = props => {
         }, 100);
     };
 
+    if (props.isEnergyCommunity) {
+        return (
+            <tr className="thead-filter">
+                <th>
+                    <input
+                        type="text"
+                        className="form-control input-sm"
+                        value={props.filters.name.data}
+                        onChange={onProjectChange}
+                    />
+                </th>
+                <th />
+                <th />
+                <th />
+                <th />
+            </tr>
+        );
+    }
+
     return (
         <tr className="thead-filter">
             <th>
@@ -47,8 +66,14 @@ const ProjectsListFilter = props => {
             <th>
                 <select
                     className="form-control input-sm"
-                    value={props.filters.projectTypeId.data}
+                    value={
+                        window.location.hash.startsWith('#/energiegemeenschappen')
+                            ? props.projectTypes.find(projectType => projectType.codeRef === 'energy_community')?.id ??
+                              ''
+                            : props.filters.projectTypeId.data
+                    }
                     onChange={onTypeProjectChange}
+                    disabled={window.location.hash.startsWith('#/energiegemeenschappen')}
                 >
                     <option />
                     {props.projectTypes.map(projectType => {

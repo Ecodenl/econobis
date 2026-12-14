@@ -49,6 +49,7 @@ const ProjectFormNewGeneral = ({
     handleInputChangeAdministration,
     handleInputChangeDate,
     handleContactGroupIds,
+    permissions,
     projectTypesActive,
     projectStatus,
     administrations,
@@ -61,6 +62,18 @@ const ProjectFormNewGeneral = ({
     let addressNumberSeriesFieldEnabled = postalcodeLink
         ? postalcodeLink.replace(/\D/g, '').length === 4 && postalcodeLink.replace(/[0-9]/g, '').trim().length === 2
         : false;
+
+    const isEnergyCommunity = projectTypeCodeRef === 'energy_community';
+
+    const isNewEnergyCommunity = window.location.hash.startsWith('#/energiegemeenschappen/nieuw');
+
+    const availableProjectTypes = projectTypesActive.filter(projectType => {
+        if (projectType.codeRef === 'energy_community') {
+            return permissions?.manageEnergyCommunity === true;
+        }
+
+        return permissions?.manageProject === true;
+    });
 
     // todo WM: zelfde controle postalcodeLink / addressNumberSeries zit nu ook in ProjectNewApp
     errors.postalcodeLink = false;
@@ -118,12 +131,13 @@ const ProjectFormNewGeneral = ({
                 <InputSelect
                     label={'Type project'}
                     name={'projectTypeId'}
-                    options={projectTypesActive}
+                    options={availableProjectTypes}
                     value={projectTypeId}
                     onChangeAction={handleInputChangeProjectType}
                     required={'required'}
                     error={errors.projectTypeId}
                     errorMessage={errorMessages.projectTypeId}
+                    readOnly={isNewEnergyCommunity}
                 />
                 <InputSelect
                     label={'Status'}
@@ -137,45 +151,49 @@ const ProjectFormNewGeneral = ({
                 />
             </div>
 
-            <div className="row">
-                <InputToggle
-                    label={'Controle voor SCE subsidie'}
-                    name={'isSceProject'}
-                    value={isSceProject}
-                    onChangeAction={handleInputChange}
-                    disabled={!useSceProject}
-                />
-                {isSceProject ? (
-                    <InputSelect
-                        label={'Basis project'}
-                        name={'baseProjectCodeRef'}
-                        options={baseProjectCodeRefs}
-                        value={baseProjectCodeRef}
+            {!isEnergyCommunity ? (
+                <div className="row">
+                    <InputToggle
+                        label={'Controle voor SCE subsidie'}
+                        name={'isSceProject'}
+                        value={isSceProject}
                         onChangeAction={handleInputChange}
-                        required={isSceProject ? 'required' : ''}
-                        error={errors.baseProjectCodeRef}
-                        errorMessage={errorMessages.baseProjectCodeRef}
+                        disabled={!useSceProject}
                     />
-                ) : null}
-            </div>
+                    {isSceProject ? (
+                        <InputSelect
+                            label={'Basis project'}
+                            name={'baseProjectCodeRef'}
+                            options={baseProjectCodeRefs}
+                            value={baseProjectCodeRef}
+                            onChangeAction={handleInputChange}
+                            required={isSceProject ? 'required' : ''}
+                            error={errors.baseProjectCodeRef}
+                            errorMessage={errorMessages.baseProjectCodeRef}
+                        />
+                    ) : null}
+                </div>
+            ) : null}
 
-            <div className="row">
-                <InputText
-                    type={'number'}
-                    label={'Opgesteld vermogen kWp'}
-                    name={'powerKwAvailable'}
-                    value={powerKwAvailable}
-                    onChangeAction={handleInputChange}
-                />
-                {isSceProject ? (
-                    <ViewText
-                        className={'form-group col-sm-6'}
-                        label={'Benodigd aantal deelnemende leden'}
-                        value={requiredParticipants}
-                        textToolTip={`Dit aantal wordt berekend door het opgesteld vermogen kWp door 5 te delen. Dit om aan de voorwaarden van het RVO te voldoen. Zie https://www.rvo.nl/subsidies-financiering/sce/voorwaarden`}
+            {!isEnergyCommunity ? (
+                <div className="row">
+                    <InputText
+                        type={'number'}
+                        label={'Opgesteld vermogen kWp'}
+                        name={'powerKwAvailable'}
+                        value={powerKwAvailable}
+                        onChangeAction={handleInputChange}
                     />
-                ) : null}
-            </div>
+                    {isSceProject ? (
+                        <ViewText
+                            className={'form-group col-sm-6'}
+                            label={'Benodigd aantal deelnemende leden'}
+                            value={requiredParticipants}
+                            textToolTip={`Dit aantal wordt berekend door het opgesteld vermogen kWp door 5 te delen. Dit om aan de voorwaarden van het RVO te voldoen. Zie https://www.rvo.nl/subsidies-financiering/sce/voorwaarden`}
+                        />
+                    ) : null}
+                </div>
+            ) : null}
 
             {isSceProject ? (
                 <>
@@ -328,18 +346,17 @@ const ProjectFormNewGeneral = ({
                 />
             </div>
 
-            {administrations.find(a => a.id == administrationId) &&
-                administrations.find(a => a.id == administrationId).usesMollie && (
-                    <div className="row">
-                        <div className="form-group col-sm-6" />
-                        <InputToggle
-                            label={'Direct elektronisch betalen via Mollie'}
-                            name={'usesMollie'}
-                            value={usesMollie}
-                            onChangeAction={handleInputChange}
-                        />
-                    </div>
-                )}
+            {!isEnergyCommunity && administrations.find(a => a.id == administrationId)?.usesMollie && (
+                <div className="row">
+                    <div className="form-group col-sm-6" />
+                    <InputToggle
+                        label={'Direct elektronisch betalen via Mollie'}
+                        name={'usesMollie'}
+                        value={usesMollie}
+                        onChangeAction={handleInputChange}
+                    />
+                </div>
+            )}
 
             <div className="row">
                 <InputDate
@@ -404,29 +421,32 @@ const ProjectFormNewGeneral = ({
                 </>
             ) : null}
 
-            <div className="row">
-                <InputDate
-                    label={'Start productie'}
-                    name={'dateProduction'}
-                    value={dateProduction}
-                    onChangeAction={handleInputChangeDate}
-                />
-                <InputDate
-                    label={'Standaard ingangsdatum mutatie'}
-                    name={'dateEntry'}
-                    value={dateEntry}
-                    onChangeAction={handleInputChangeDate}
-                    disabledBefore={disableBeforeEntryDate}
-                    error={errors.dateEntry}
-                    errorMessage={errorMessages.dateEntry}
-                />
-            </div>
+            {!isEnergyCommunity ? (
+                <div className="row">
+                    <InputDate
+                        label={'Start productie'}
+                        name={'dateProduction'}
+                        value={dateProduction}
+                        onChangeAction={handleInputChangeDate}
+                    />
+                    <InputDate
+                        label={'Standaard ingangsdatum mutatie'}
+                        name={'dateEntry'}
+                        value={dateEntry}
+                        onChangeAction={handleInputChangeDate}
+                        disabledBefore={disableBeforeEntryDate}
+                        error={errors.dateEntry}
+                        errorMessage={errorMessages.dateEntry}
+                    />
+                </div>
+            ) : null}
         </React.Fragment>
     );
 };
 
 const mapStateToProps = state => {
     return {
+        permissions: state.meDetails.permissions,
         projectStatus: state.systemData.projectStatus,
         projectTypesActive: state.systemData.projectTypesActive,
         baseProjectCodeRefs: state.systemData.baseProjectCodeRefs,

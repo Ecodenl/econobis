@@ -30,6 +30,8 @@ class FullAddressDongle extends JsonResource
             'dateSigned' => $this->date_signed ? Carbon::parse($this->date_signed)->format('Y-m-d') : '',
             'dateStart' => $this->date_start ? Carbon::parse($this->date_start)->format('Y-m-d') : '',
             'dateEnd' => $this->date_end ? Carbon::parse($this->date_end)->format('Y-m-d') : '',
+            'dateDelivery' => $this->date_delivery ? Carbon::parse($this->date_delivery)->format('Y-m-d') : '',
+            'dateReturn' => $this->date_return ? Carbon::parse($this->date_return)->format('Y-m-d') : '',
             'createdById' =>  $this->created_by_id,
             'createdBy' => FullUser::make($this->whenLoaded('updatedById')),
             'updatedById' =>  $this->created_by_id,

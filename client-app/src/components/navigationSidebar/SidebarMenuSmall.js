@@ -6,7 +6,6 @@ import { ic_aspect_ratio } from 'react-icons-kit/md/ic_aspect_ratio';
 import { ic_dashboard } from 'react-icons-kit/md/ic_dashboard';
 import { ic_business } from 'react-icons-kit/md/ic_business';
 import { ic_contacts } from 'react-icons-kit/md/ic_contacts';
-import { ic_delete } from 'react-icons-kit/md/ic_delete';
 import { ic_contacts_outline } from 'react-icons-kit/md/ic_contacts_outline';
 import { ic_email } from 'react-icons-kit/md/ic_email';
 import { ic_fiber_new } from 'react-icons-kit/md/ic_fiber_new';
@@ -19,6 +18,7 @@ import { ic_business_center } from 'react-icons-kit/md/ic_business_center';
 import { road } from 'react-icons-kit/icomoon/road';
 import { forward } from 'react-icons-kit/icomoon/forward';
 import { stopwatch } from 'react-icons-kit/icomoon/stopwatch';
+import { tree } from 'react-icons-kit/icomoon/tree';
 
 const SidebarMenuSmall = ({ permissions, administrations }) => (
     <div className="sidebar-menu-small">
@@ -38,12 +38,6 @@ const SidebarMenuSmall = ({ permissions, administrations }) => (
                 <SvgIcon size={20} icon={ic_contacts_outline} />
             </div>
         )}
-        {/* Data cleanup */}
-        {permissions.menuDataCleanup && (
-            <div className="sidebar-menu-small-item">
-                <SvgIcon size={20} icon={ic_delete} />
-            </div>
-        )}
         {/* Projects */}
         {permissions.menuProjects && (
             <div className="sidebar-menu-small-item">
@@ -54,6 +48,12 @@ const SidebarMenuSmall = ({ permissions, administrations }) => (
         {permissions.menuEnergySaving && (
             <div className="sidebar-menu-small-item">
                 <SvgIcon size={20} icon={home} />
+            </div>
+        )}
+        {/* Energiegemeenschappen */}
+        {permissions.menuEnergyCommunities && (
+            <div className="sidebar-menu-small-item">
+                <SvgIcon size={20} icon={tree} />
             </div>
         )}
         {/* Groepen beheer */}

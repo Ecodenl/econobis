@@ -99,11 +99,12 @@ return [
     | specify a specific custom language line for a given attribute rule.
     |
     */
-    'custom'               => [
-        'attribute-name' => [
-            'rule-name' => 'custom-message',
+    'custom' => [
+        'energyCommunityExternalCode' => [
+            'unique' => 'Deze externe code is al in gebruik bij een andere energiegemeenschap.',
         ],
     ],
+
     /*
     |--------------------------------------------------------------------------
     | Custom Validation Attributes
@@ -122,6 +123,10 @@ return [
         'content'               => 'inhoud',
         'country'               => 'land',
         'date'                  => 'datum',
+        'dateStart'             => 'start datum',
+        'dateEnd'               => 'eind datum',
+        'dateDelivery'          => 'datum uitlevering',
+        'dateReturn'            => 'datum retour',
         'day'                   => 'dag',
         'description'           => 'omschrijving',
         'email'                 => 'e-mailadres',

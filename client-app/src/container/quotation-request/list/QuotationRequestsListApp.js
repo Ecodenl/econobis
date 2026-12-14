@@ -69,12 +69,12 @@ function QuotationRequestsListApp() {
             });
     }
 
-    function getExcel(type) {
+    function getExcel(type, dateBegin, dateEnd) {
         dispatch(blockUI());
         const filters = filterHelper(quotationRequestsFilters);
         const sorts = quotationRequestsSorts;
 
-        QuotationRequestAPI.getExcel({ filters, sorts, type })
+        QuotationRequestAPI.getExcel({ filters, sorts, type, dateBegin, dateEnd })
             .then(payload => {
                 fileDownload(payload.data, type + '-' + moment().format('YYYY-MM-DD HH:mm:ss') + '.xlsx');
                 dispatch(unblockUI());

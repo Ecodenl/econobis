@@ -1048,6 +1048,7 @@ class ExternalWebformController extends Controller
                     break;
                 case 'BCB' :
                     $contact = $this->updateContact($contact, $data, $dataFreeFieldContacts, $ownerAndResponsibleUser);
+                    $this->addAddressToContact($data, $contact);
                     $address = $contact->addresses()
                         ->where('postal_code', $data['address_postal_code'])
                         ->where('number', $data['address_number'])
@@ -1061,7 +1062,7 @@ class ExternalWebformController extends Controller
                         $this->address = $contact->primaryAddress;
                     }
                     $note = "Webformulier " . $webform->name . ".\n\n";
-                    $note .= "Contact 'bewoner' " . $contact->full_name . " (".$contact->number.") bijgewerkt op adres 'bewoner'.\n";
+                    $note .= "Contact 'bewoner' " . $contact->full_name . " (".$contact->number.") bijgewerkt met gegevens uit webformulier.\n";
                     $note .= "Controleer contactgegevens\n";
                     $this->addTaskCheckContact($responsibleIds, $contact, $webform, $note);
                     break;
@@ -1181,6 +1182,14 @@ class ExternalWebformController extends Controller
                 if ($contactEmailQuery->count() > 0) {
                     $this->log($contactEmailQuery->count() . ' contacten gevonden met emailadres '
                         . $data['email_address']);
+                    if ($this->isPerson) {
+                        $checkContactForBewoner = $contactEmailQuery->first();
+                        if ($checkContactForBewoner && $checkContactForBewoner->person && str_contains(strtolower($checkContactForBewoner->person->last_name), 'bewoner')) {
+                            $this->contactActie = "BCB";
+                            $this->log('Contact "bewoner" gevonden op basis van emailadres, naam, adres en email bijwerken');
+                            return $checkContactForBewoner;
+                        }
+                    }
                     // add address + taak
                     $this->contactActie = "NAT";
                     $this->log('Nieuw adres maken + taak ');
@@ -1436,6 +1445,12 @@ class ExternalWebformController extends Controller
             // Gevonden op email contact.
             if ($person->count() > 0) {
                 $this->log($person->count() . ' contact gevonden op emailadres ' . $data['email_address']);
+                $checkContactForBewoner = $person->first()->contact;
+                if ($checkContactForBewoner && $checkContactForBewoner->person && str_contains(strtolower($checkContactForBewoner->person->last_name), 'bewoner')) {
+                    $this->contactActie = "BCB";
+                    $this->log('Contact "bewoner" gevonden op basis van emailadres, naam en email bijwerken');
+                    return $checkContactForBewoner;
+                }
                 // Controle contact taak
                 $this->contactActie = "CCT";
                 return $person->first()->contact;

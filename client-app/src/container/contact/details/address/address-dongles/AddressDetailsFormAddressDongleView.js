@@ -9,7 +9,7 @@ import { pencil } from 'react-icons-kit/fa/pencil';
 import GetNameByIdHelper from '../../../../../helpers/GetNameByIdHelper';
 
 const AddressDetailsFormAddressDongleView = props => {
-    const { typeReadOutId, typeDongleId, dateStart, dateEnd } = props.addressDongle;
+    const { typeReadOutId, typeDongleId, dateStart, dateEnd, dateDelivery, dateReturn } = props.addressDongle;
 
     return (
         <div
@@ -18,14 +18,16 @@ const AddressDetailsFormAddressDongleView = props => {
             onMouseLeave={() => props.onLineLeave()}
         >
             <div onClick={props.openEdit}>
-                <div className="col-sm-2">
+                <div className="col-sm-1">
                     <GetNameByIdHelper id={typeReadOutId} items={props.typesReadOut} />
                 </div>
-                <div className="col-sm-3">
+                <div className="col-sm-2">
                     <GetNameByIdHelper id={typeDongleId} items={props.typesDongle} unknownName={''} />
                 </div>
-                <div className="col-sm-3">{dateStart ? moment(dateStart).format('L') : 'Onbekend'}</div>
-                <div className="col-sm-3">{dateEnd ? moment(dateEnd).format('L') : 'Onbekend'}</div>
+                <div className="col-sm-2">{dateStart ? moment(dateStart).format('L') : 'Onbekend'}</div>
+                <div className="col-sm-2">{dateEnd ? moment(dateEnd).format('L') : 'Onbekend'}</div>
+                <div className="col-sm-2">{dateDelivery ? moment(dateDelivery).format('L') : 'Onbekend'}</div>
+                <div className="col-sm-2">{dateReturn ? moment(dateReturn).format('L') : 'Onbekend'}</div>
             </div>
             <div className="col-sm-1">
                 {props.showActionButtons && props.addressDongleNewOrEditOpen == false ? (

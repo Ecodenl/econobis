@@ -1,14 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { connect } from 'react-redux';
 
 import ButtonIcon from '../../../components/button/ButtonIcon';
 import Icon from 'react-icons-kit';
 import { check } from 'react-icons-kit/fa/check';
 import ButtonText from '../../../components/button/ButtonText';
+import QuotationRequestsSpukLaiExportModal from './QuotationRequestsSpukLaiExportModal';
 // import { download } from 'react-icons-kit/fa/download';
 
 const QuotationRequestsListToolbar = props => {
     const { meta = {} } = props.quotationRequests;
+    const [showSpukLaiExportModal, setShowSpukLaiExportModal] = useState(false);
 
     return (
         <div className="row">
@@ -52,8 +54,17 @@ const QuotationRequestsListToolbar = props => {
                 </div>
                 &nbsp;
                 <div className="btn-group" role="group">
-                    <ButtonText buttonText={'Spuk rapport LAI'} onClickAction={() => props.getExcel('spuk-lai')} />
+                    <ButtonText buttonText={'Spuk rapport LAI'} onClickAction={() => setShowSpukLaiExportModal(true)} />
                 </div>
+                {showSpukLaiExportModal && (
+                    <QuotationRequestsSpukLaiExportModal
+                        closeModal={() => setShowSpukLaiExportModal(false)}
+                        confirmAction={(dateBegin, dateEnd) => {
+                            setShowSpukLaiExportModal(false);
+                            props.getExcel('spuk-lai', dateBegin, dateEnd);
+                        }}
+                    />
+                )}
             </div>
             <div className="col-md-4">
                 <h3 className="text-center table-title">Kansacties</h3>

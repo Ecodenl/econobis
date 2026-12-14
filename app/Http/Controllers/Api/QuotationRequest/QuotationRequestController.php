@@ -141,16 +141,23 @@ class QuotationRequestController extends ApiController
         return $quotationRequestCSVHelper->downloadCSV();
     }
 
-    public function excel(RequestQuery $requestQuery, $type)
+    public function excel(Request $request, $type)
     {
+        $this->authorize('view', QuotationRequest::class);
+
         set_time_limit(0);
-//        $quotationRequests = $requestQuery->getQueryNoPagination()->get();
 
         switch($type) {
             case 'spuk-lai':
+                $data = $request->validate([
+                    'dateBegin' => 'required|date_format:Y-m-d',
+                    'dateEnd' => 'required|date_format:Y-m-d|after_or_equal:dateBegin',
+                ]);
+
                 $addresses = Address::whereHas('housingFile')->get();
                 $addressExcelHelper = new AddressSpukLaiExcelHelper($addresses);
-                return $addressExcelHelper->downloadSpukLaiExcel();
+
+                return $addressExcelHelper->downloadSpukLaiExcel($data['dateBegin'], $data['dateEnd']);
             default:
                 return null;
         }

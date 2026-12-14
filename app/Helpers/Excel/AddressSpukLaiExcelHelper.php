@@ -24,13 +24,11 @@ class AddressSpukLaiExcelHelper
         $this->addresses = $addresses;
     }
 
-    public function downloadSpukLaiExcel(string $dateBegin = '2025-01-01', string $dateEnd = '2025-12-31')
+    public function downloadSpukLaiExcel(string $dateBegin, string $dateEnd)
     {
         if ($this->addresses->count() === 0) {
             abort(403, 'Geen adressen aanwezig in selectie');
         }
-
-        $year = date('Y', strtotime($dateBegin)); // automatisch het jaar bepalen
 
         $completeData = [];
 
@@ -100,9 +98,12 @@ class AddressSpukLaiExcelHelper
             foreach ($chunk as $address) {
                 foreach ($address->intakes as $intake) {
                     foreach ($intake->opportunities as $opportunity) {
-                        $quotationRequestsCollection = $opportunity->quotationRequests;
-                        if ($quotationRequestsCollection->isNotEmpty()) {
-                            // Gebruik dynamisch jaar
+                        $quotationRequestsGroupedByYear = $opportunity->quotationRequests
+                            ->groupBy(function ($quotationRequest) {
+                                return Carbon::parse($quotationRequest->date_executed)->year;
+                            });
+
+                        foreach ($quotationRequestsGroupedByYear as $year => $quotationRequestsCollection) {
                             $completeData[] = $this->addRowData($address, $year, $opportunity, $quotationRequestsCollection);
                         }
                     }
@@ -150,7 +151,7 @@ class AddressSpukLaiExcelHelper
          $rowData[6] = $housingFile?->energyLabel ? $housingFile->energyLabel->name : 'Niet aanwezig';
 
          $rowData[7] = $measureNames;
-         $rowData[8] = $year; //TODO measures_year
+         $rowData[8] = $year;
          $rowData[9] = $amountGranted;
 
          $rowData[10] = $opportunity ? ( $opportunity->exception_debt_relief == 1 ? 'Ja' : ($opportunity->exception_debt_relief == 0 ? 'Nee' : '') )  : '';

@@ -999,6 +999,7 @@ class ExternalWebformController extends Controller
                     break;
                 case 'NAT' :
                     $this->addAddressToContact($data, $contact);
+                    $this->updatePrivacyAgreement($data, $contact);
                     $this->addPhoneNumberToContact($data, $contact);
                     $this->addContactNotesToContact($data, $contact);
                     $this->addContactToGroup($data, $contact, $ownerAndResponsibleUser);
@@ -1023,6 +1024,7 @@ class ExternalWebformController extends Controller
                     break;
                 case 'NET' :
                     $this->addEmailToContact($data, $contact);
+                    $this->updatePrivacyAgreement($data, $contact);
                     $this->addPhoneNumberToContact($data, $contact);
                     $this->addContactNotesToContact($data, $contact);
                     $this->addContactToGroup($data, $contact, $ownerAndResponsibleUser);
@@ -1991,6 +1993,28 @@ class ExternalWebformController extends Controller
         $this->setFreeFieldsFieldRecords($contact, $dataFreeFieldContacts, $tableId);
 
         return $contact;
+    }
+
+    /**
+     * Akkoord privacybeleid vastleggen bij een bestaand contact dat niet via updateContact() wordt bijgewerkt (NAT/NET).
+     * Alleen als akkoord_privacybeleid = 1 is meegestuurd; leeg of 0 laat het bestaande akkoord ongemoeid.
+     */
+    protected function updatePrivacyAgreement(array $data, Contact $contact): void
+    {
+        if (!$data['did_agree_avg']) {
+            return;
+        }
+        if ($contact->did_agree_avg) {
+            $this->log('Akkoord privacybeleid was al vastgelegd bij contact ' . $contact->id . '; niet gewijzigd.');
+            return;
+        }
+
+        $contact->update([
+            'did_agree_avg' => true,
+            'date_did_agree_avg' => $data['date_did_agree_avg'] ? Carbon::make($data['date_did_agree_avg']) : Carbon::now(),
+            'updated_with' => 'webform',
+        ]);
+        $this->log('Akkoord privacybeleid bijgewerkt bij contact ' . $contact->id . '.');
     }
 
     protected function updateContact(Contact $contact, array $data, ?array $dataFreeFieldContacts, User $ownerAndResponsibleUser)

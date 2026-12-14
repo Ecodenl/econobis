@@ -123,6 +123,9 @@ class AddressDetailsFormAddressDongleNew extends Component {
 
         const typesDongle = this.props.typesDongle.filter(typeDongle => typeDongle.typeReadOutId == typeReadOutId);
 
+        const typeReadOut = this.props.typesReadOut.find(typeReadOut => typeReadOut.id == typeReadOutId);
+        const macNumberLabel = typeReadOut && typeReadOut.name === 'P4' ? 'Meternummer' : 'Mac nummer';
+
         return (
             <form className="form-horizontal" onSubmit={this.handleSubmit}>
                 <Panel className={'panel-grey'}>
@@ -151,7 +154,7 @@ class AddressDetailsFormAddressDongleNew extends Component {
 
                         <div className="row">
                             <InputText
-                                label="Mac nummer"
+                                label={macNumberLabel}
                                 name="macNumber"
                                 value={macNumber}
                                 onChangeAction={this.handleInputChange}

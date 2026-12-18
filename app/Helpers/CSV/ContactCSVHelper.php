@@ -86,7 +86,9 @@ class ContactCSVHelper
                         $addressArr['postal_code'] = ($address ? $address->postal_code : '');
                         $addressArr['city'] = ($address ? $address->city : '');
                         $addressArr['areaName'] = ($address ? $address->shared_area_name : '');
-                        $addressArr['districtName'] = ($address ? ($districtNames[$this->postalCodeHouseNumberKey($address->postal_code, $address->number)] ?? '') : '');
+                        $addressArr['districtName'] = ($address && $address->number !== null)
+                            ? ($districtNames[$this->postalCodeHouseNumberKey($address->postal_code, $address->number)] ?? '')
+                            : '';
                         $addressArr['country'] = (($address && $address->country) ? $address->country->name : '');
 
                         $contact['address_' . $type->value] = $addressArr;
@@ -680,24 +682,34 @@ class ContactCSVHelper
      */
     private function getDistrictNamesForAddresses($addresses): array
     {
-        $postalCodes = [];
-        $houseNumbers = [];
+        $addressPairs = [];
+
         foreach ($addresses as $address) {
             if ($address->number === null) {
                 continue;
             }
-            $postalCodes[] = str_replace(' ', '', $address->postal_code);
-            $houseNumbers[] = (int) $address->number;
+
+            $key = $this->postalCodeHouseNumberKey(
+                $address->postal_code,
+                $address->number
+            );
+
+            $addressPairs[$key] = [
+                strtoupper(str_replace(' ', '', (string) $address->postal_code)),
+                (int) $address->number,
+            ];
         }
 
-        if (empty($postalCodes)) {
+        if (empty($addressPairs)) {
             return [];
         }
 
+        $placeholders = implode(', ', array_fill(0, count($addressPairs), '(?, ?)'));
+        $bindings = array_merge(...array_values($addressPairs));
+
         $districtNames = [];
         $sharedRecords = SharedPostalCodesHouseNumber::with('sharedArea')
-            ->whereIn('postal_code', array_unique($postalCodes))
-            ->whereIn('house_number', array_unique($houseNumbers))
+            ->whereRaw("(postal_code, house_number) IN ($placeholders)", $bindings)
             ->orderBy('id')
             ->get();
 

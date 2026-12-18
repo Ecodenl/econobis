@@ -999,6 +999,7 @@ class ExternalWebformController extends Controller
                     break;
                 case 'NAT' :
                     $this->addAddressToContact($data, $contact);
+                    $this->updatePrivacyAgreement($data, $contact);
                     $this->addPhoneNumberToContact($data, $contact);
                     $this->addContactNotesToContact($data, $contact);
                     $this->addContactToGroup($data, $contact, $ownerAndResponsibleUser);
@@ -1023,6 +1024,7 @@ class ExternalWebformController extends Controller
                     break;
                 case 'NET' :
                     $this->addEmailToContact($data, $contact);
+                    $this->updatePrivacyAgreement($data, $contact);
                     $this->addPhoneNumberToContact($data, $contact);
                     $this->addContactNotesToContact($data, $contact);
                     $this->addContactToGroup($data, $contact, $ownerAndResponsibleUser);
@@ -2005,6 +2007,50 @@ class ExternalWebformController extends Controller
         return $contact;
     }
 
+    /**
+     * Bepaal welke privacybeleidvelden bij een bestaand contact
+     * moeten worden bijgewerkt.
+     * Een bestaande akkoorddatum wordt nooit overschreven.
+     */
+    protected function getPrivacyAgreementUpdateFields(array $data, Contact $contact): array
+    {
+        $updateFields = [];
+
+        if (!$data['did_agree_avg'] && !$data['date_did_agree_avg']) {
+            return $updateFields;
+        }
+
+        if (!$contact->did_agree_avg) {
+            $updateFields['did_agree_avg'] = true;
+        }
+
+        if (!$contact->date_did_agree_avg) {
+            $updateFields['date_did_agree_avg'] = $data['date_did_agree_avg']
+                ? Carbon::make($data['date_did_agree_avg'])
+                : Carbon::now();
+        }
+
+        return $updateFields;
+    }
+
+    /**
+     * Akkoord privacybeleid bijwerken bij contactacties NAT en NET.
+     */
+    protected function updatePrivacyAgreement(array $data, Contact $contact): void
+    {
+        $updateFields = $this->getPrivacyAgreementUpdateFields($data, $contact);
+
+        if (empty($updateFields)) {
+            return;
+        }
+
+        $this->log('Akkoord privacybeleid bijgewerkt bij contact ' . $contact->id
+            . ': ' . implode(', ', array_keys($updateFields)));
+
+        $updateFields['updated_with'] = 'webform';
+        $contact->update($updateFields);
+    }
+
     protected function updateContact(Contact $contact, array $data, ?array $dataFreeFieldContacts, User $ownerAndResponsibleUser)
     {
         $ownerAndResponsibleUser->occupation = '@webform-update@';
@@ -2040,14 +2086,8 @@ class ExternalWebformController extends Controller
         if ($this->isOrganisation) {
             $this->log('Er is een organisatienaam meegegeven; organisatie bijwerken.');
 
-            $contactUpdateArray = [];
+            $contactUpdateArray = $this->getPrivacyAgreementUpdateFields($data, $contact);
 
-            if($data['did_agree_avg']){
-                $contactUpdateArray['did_agree_avg'] = (bool)$data['did_agree_avg'];
-            }
-            if($data['date_did_agree_avg']){
-                $contactUpdateArray['date_did_agree_avg'] = Carbon::make($data['date_did_agree_avg']);
-            }
             if($data['is_collect_mandate']){
                 $contactUpdateArray['is_collect_mandate'] = $isCollectMandate;
                 $contactUpdateArray['collect_mandate_code'] = $isCollectMandate ? $data['collect_mandate_code'] : '';
@@ -2101,14 +2141,9 @@ class ExternalWebformController extends Controller
 
         // Hoofdcontact is een persoon (ook bij een VvE-aanmelding).
         $this->log('Hoofdcontact is een persoon; persoon bijwerken.');
-        $contactUpdateArray = [];
 
-        if($data['did_agree_avg']){
-            $contactUpdateArray['did_agree_avg'] = (bool)$data['did_agree_avg'];
-        }
-        if($data['date_did_agree_avg']){
-            $contactUpdateArray['date_did_agree_avg'] = Carbon::make($data['date_did_agree_avg']);
-        }
+        $contactUpdateArray = $this->getPrivacyAgreementUpdateFields($data, $contact);
+
         if($data['is_collect_mandate']){
             $contactUpdateArray['is_collect_mandate'] = $isCollectMandate;
             $contactUpdateArray['collect_mandate_code'] = $isCollectMandate ? $data['collect_mandate_code'] : '';

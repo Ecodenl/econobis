@@ -1049,16 +1049,13 @@ class ExternalWebformController extends Controller
                 case 'BCB' :
                     $contact = $this->updateContact($contact, $data, $dataFreeFieldContacts, $ownerAndResponsibleUser);
                     $this->addAddressToContact($data, $contact);
-                    $address = $contact->addresses()
-                        ->where('postal_code', $data['address_postal_code'])
-                        ->where('number', $data['address_number'])
-                        ->where('addition', $data['address_addition'])
-                        ->first();
-                    if($address){
-                        $this->log('Adres gevonden bij meegegeven postcode/huisnummer: ' . $data['address_postal_code'] . ' ' . $data['address_number'] . '-' . $data['address_addition']);
-                        $this->address = $address;
-                    } elseif ($contact->primaryAddress) {
-                        $this->log('Geen adres postcode/huisnummer meegegeven of gevonden, verder met primair adres bij contact met postcode/huisnummer: ' . $contact->primaryAddress->postal_code . ' ' . $contact->primaryAddress->number . '-' . $contact->primaryAddress->addition );
+                    if (!$this->address && $contact->primaryAddress) {
+                        $this->log(
+                            'Geen adres postcode/huisnummer meegegeven, verder met primair adres bij contact met postcode/huisnummer: '
+                            . $contact->primaryAddress->postal_code . ' '
+                            . $contact->primaryAddress->number . '-'
+                            . $contact->primaryAddress->addition
+                        );
                         $this->address = $contact->primaryAddress;
                     }
                     $note = "Webformulier " . $webform->name . ".\n\n";
@@ -1159,6 +1156,19 @@ class ExternalWebformController extends Controller
         return $contact;
     }
 
+    protected function isBewonerContact(?Contact $contact): bool
+    {
+        return str_contains(
+            strtolower($contact?->person?->last_name ?? ''),
+            'bewoner'
+        );
+    }
+
+    protected function hasUniqueEmailAddress(string $emailAddress): bool
+    {
+        return EmailAddress::where('email', $emailAddress)->count() === 1;
+    }
+
     protected function getContactByAddressAndEmail(array $data)
     {
         $contactTypeId = $this->isPerson ? 'person' : 'organisation';
@@ -1184,7 +1194,8 @@ class ExternalWebformController extends Controller
                         . $data['email_address']);
                     if ($this->isPerson) {
                         $checkContactForBewoner = $contactEmailQuery->first();
-                        if ($checkContactForBewoner && $checkContactForBewoner->person && str_contains(strtolower($checkContactForBewoner->person->last_name), 'bewoner')) {
+                        if ($this->isBewonerContact($checkContactForBewoner)
+                            && $this->hasUniqueEmailAddress($data['email_address'])) {
                             $this->contactActie = "BCB";
                             $this->log('Contact "bewoner" gevonden op basis van emailadres, naam, adres en email bijwerken');
                             return $checkContactForBewoner;
@@ -1207,7 +1218,7 @@ class ExternalWebformController extends Controller
 
                 if ($this->isPerson) {
                     $checkContactForBewoner = $contactAddressQuery->first();
-                    if($checkContactForBewoner && str_contains( strtolower($checkContactForBewoner->person->last_name), 'bewoner') ){
+                    if ($this->isBewonerContact($checkContactForBewoner)) {
                         $this->contactActie = "BCB";
                         $this->log('Contact "bewoner" gevonden op basis van adres, naam en email bijwerken');
                         return $checkContactForBewoner;
@@ -1446,7 +1457,8 @@ class ExternalWebformController extends Controller
             if ($person->count() > 0) {
                 $this->log($person->count() . ' contact gevonden op emailadres ' . $data['email_address']);
                 $checkContactForBewoner = $person->first()->contact;
-                if ($checkContactForBewoner && $checkContactForBewoner->person && str_contains(strtolower($checkContactForBewoner->person->last_name), 'bewoner')) {
+                if ($this->isBewonerContact($checkContactForBewoner)
+                    && $this->hasUniqueEmailAddress($data['email_address'])) {
                     $this->contactActie = "BCB";
                     $this->log('Contact "bewoner" gevonden op basis van emailadres, naam en email bijwerken');
                     return $checkContactForBewoner;

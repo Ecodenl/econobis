@@ -4,7 +4,7 @@ import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import DefaultContactPersonalView from './default-form-personal/View';
 import DefaultContactPersonalEdit from './default-form-personal/Edit';
 import { Form, Formik } from 'formik';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from '../../components/general/ClipLoader';
 import ValidationSchemaPersonal from './../../helpers/ValidationSchemaPersonal';
 
 function ContactDetailsPersonal({

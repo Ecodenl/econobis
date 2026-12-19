@@ -9,7 +9,7 @@ import LoadingView from '../../../components/general/LoadingView';
 import { Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import ParticipantProjectAPI from '../../../api/participant-project/ParticipantProjectAPI';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from '../../../components/general/ClipLoader';
 import { Alert } from 'react-bootstrap';
 import { isEmpty } from 'lodash';
 import FormLabel from 'react-bootstrap/FormLabel';

@@ -4,7 +4,7 @@ import Row from 'react-bootstrap/Row';
 import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import Col from 'react-bootstrap/Col';
 import { Form, Formik } from 'formik';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from '../../../../components/general/ClipLoader';
 import ValidationSchemaOrganisation from '../../../../helpers/ValidationSchemaOrganisation';
 import { isEmpty } from 'lodash';
 import { Alert } from 'react-bootstrap';

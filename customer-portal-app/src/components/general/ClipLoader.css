@@ -1,0 +1,27 @@
+
+.econobis-clip-loader {
+    display: inline-block;
+    box-sizing: border-box;
+    background: transparent;
+    border: 2px solid;
+    border-radius: 100%;
+    animation-name: econobis-clip-loader-rotate;
+    animation-duration: 0.75s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+}
+
+@keyframes econobis-clip-loader-rotate {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(0.8);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}

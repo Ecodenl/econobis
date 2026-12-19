@@ -4,7 +4,7 @@ import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import DefaultContactOrganisationView from './default-form-organisation/View';
 import DefaultContactOrganisationEdit from './default-form-organisation/Edit';
 import { Form, Formik } from 'formik';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from '../../components/general/ClipLoader';
 import ValidationSchemaOrganisation from './../../helpers/ValidationSchemaOrganisation';
 
 function ContactDetailsOrganisation({

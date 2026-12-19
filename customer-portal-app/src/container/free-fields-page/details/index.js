@@ -12,7 +12,7 @@ import axios from 'axios';
 import FreeFields from '../../../components/freeFields/FreeFields';
 import { Form, Formik } from 'formik';
 import { checkFieldRecord } from '../../../helpers/FreeFieldsHelpers';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from '../../../components/general/ClipLoader';
 import { Alert } from 'react-bootstrap';
 import moment from 'moment';
 

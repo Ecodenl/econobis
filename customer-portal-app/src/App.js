@@ -53,7 +53,8 @@ function App() {
                                 component={RegisterProject}
                             />
                             <ProtectedRoute path="/inschrijven/:id" component={RegisterProject} />
-                            <ProtectedRoute path="/inschrijven-projecten" component={ProjectList} />
+                            <ProtectedRoute path="/inschrijven-projecten" component={ProjectList} componentProps={{ listCategory: 'projects' }} />
+                            <ProtectedRoute path="/inschrijven-energiegemeenschappen" component={ProjectList} componentProps={{ listCategory: 'energy-communities' }} />
                             <ProtectedRoute path="/inschrijvingen-projecten" component={RegistrationList} />
                             <ProtectedRoute path="/groepen-beheer" component={ContactGroupList} />
                             <ProtectedRoute path="/project-deelname/:id" component={RegistrationDetails} />

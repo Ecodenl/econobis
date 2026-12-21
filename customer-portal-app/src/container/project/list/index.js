@@ -20,6 +20,21 @@ function ProjectList(props) {
     const [isLoading, setLoading] = useState(true);
     const prevCurrentSelectedContact = usePrevious(props.currentSelectedContact);
 
+    const isEnergyCommunityList = props.listCategory === 'energy-communities';
+    const isProjectList = props.listCategory === 'projects';
+    const filteredProjects = contactProjectsArray.filter(project => {
+        const isEnergyCommunity = project.projectTypeCodeRef === 'energy_community';
+        if (isEnergyCommunityList) {
+            return isEnergyCommunity;
+        }
+        if (isProjectList) {
+            return !isEnergyCommunity;
+        }
+        return true;
+    });
+    const backLink = isEnergyCommunityList ? '/inschrijven-energiegemeenschappen' : '/inschrijven-projecten';
+    const pageTitle = isEnergyCommunityList ? 'Beschikbare energiegemeenschappen' : 'Beschikbare projecten';
+
     useEffect(() => {
         (function callFetchProjects() {
             setLoading(true);
@@ -35,14 +50,18 @@ function ProjectList(props) {
     }, [props.currentSelectedContact]);
 
     useEffect(() => {
-        (function determineSceOrPcrProjectsAvailable() {
-            if (contactProjectsArray.length > 0) {
-                contactProjectsArray.find(function(project) {
-                    return project.isSceOrPcrProject && setSceOrPcrProjectsAvailable(true);
-                });
-            }
-        })();
-    }, [contactProjectsArray.length > 0]);
+        const hasSceOrPcr = contactProjectsArray.some(function(project) {
+            const isEnergyCommunity = project.projectTypeCodeRef === 'energy_community';
+            const inCategory =
+                props.listCategory === 'energy-communities'
+                    ? isEnergyCommunity
+                    : props.listCategory === 'projects'
+                    ? !isEnergyCommunity
+                    : true;
+            return inCategory && project.isSceOrPcrProject;
+        });
+        setSceOrPcrProjectsAvailable(hasSceOrPcr);
+    }, [contactProjectsArray, props.listCategory]);
 
     function callFetchContact() {
         setLoading(true);
@@ -100,7 +119,7 @@ function ProjectList(props) {
                 <Row>
                     <Col>
                         <h1 className="content-heading">
-                            Beschikbare inschrijvingen voor <strong>{props.currentSelectedContact.fullNameFnf}</strong>.
+                            {pageTitle} voor <strong>{props.currentSelectedContact.fullNameFnf}</strong>.
                         </h1>
                     </Col>
                 </Row>
@@ -125,7 +144,7 @@ function ProjectList(props) {
                             <Col>
                                 {isLoading ? (
                                     <LoadingView />
-                                ) : contactProjectsArray.length === 0 ? (
+                                ) : filteredProjects.length === 0 ? (
                                     'Geen gegevens beschikbaar om op in te schrijven.'
                                 ) : (
                                     <Table responsive>
@@ -139,14 +158,19 @@ function ProjectList(props) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {contactProjectsArray.map(project => (
+                                            {filteredProjects.map(project => (
                                                 <tr key={project.id}>
                                                     <td>{project.administrationName}</td>
                                                     <td>
                                                         <>
                                                             {!project.hasParticipation &&
                                                             project.allowRegisterToProject ? (
-                                                                <Link to={`/project/${project.id}`}>
+                                                                <Link
+                                                                    to={{
+                                                                        pathname: `/project/${project.id}`,
+                                                                        state: { backLink },
+                                                                    }}
+                                                                >
                                                                     {project.name}
                                                                 </Link>
                                                             ) : (

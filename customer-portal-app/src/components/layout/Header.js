@@ -30,6 +30,7 @@ function Header({ location, history }) {
     // const staticWidgets = ['over-ons', 'project-schrijf-je-in', 'huidige-deelnames'];
     const buttonTextOverOns = getWidgetButtonTextByCodeRef(widgets, 'over-ons');
     const buttonTextInschrijvenProjecten = getWidgetButtonTextByCodeRef(widgets, 'project-schrijf-je-in');
+    const buttonTextInschrijvenEnergiegemeenschappen = getWidgetButtonTextByCodeRef(widgets, 'energiegemeenschap-schrijf-je-in');
     const buttonTextHuidigeDeelnames = getWidgetButtonTextByCodeRef(widgets, 'huidige-deelnames');
     // const buttonTextGroepenBeheer = getWidgetButtonTextByCodeRef(widgets, 'groepen-beheer');
 
@@ -303,6 +304,15 @@ function Header({ location, history }) {
                                         onClick={closeMenu}
                                     >
                                         {buttonTextInschrijvenProjecten || 'Inschrijven projecten'}
+                                    </Link>
+                                    <Link
+                                        to={'/inschrijven-energiegemeenschappen'}
+                                        className={`nav-link w-nav-link w--nav-link-open ${
+                                            location.pathname === '/inschrijven-energiegemeenschappen' ? 'w--current' : ''
+                                        }`}
+                                        onClick={closeMenu}
+                                    >
+                                        {buttonTextInschrijvenEnergiegemeenschappen || 'Inschrijven energiegemeenschappen'}
                                     </Link>
                                     {/*<Link*/}
                                     {/*    to={'/groepen-beheer'}*/}

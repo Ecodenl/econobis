@@ -7,7 +7,7 @@ import { PortalUserConsumer } from '../context/PortalUserContext';
 import { ThemeSettingsContext } from '../context/ThemeSettingsContext';
 import route from 'react-router-dom/es/Route';
 
-const ProtectedRoute = ({ component: Component, setInitialUserData, isAuth, ...rest }) => {
+const ProtectedRoute = ({ component: Component, componentProps = {}, setInitialUserData, isAuth, ...rest }) => {
     const location = useLocation();
     const history = useHistory();
     const { setInitialThemeSettings, switchToDefaultThemeSettings } = useContext(ThemeSettingsContext);
@@ -64,7 +64,7 @@ const ProtectedRoute = ({ component: Component, setInitialUserData, isAuth, ...r
                             isAuth ? (
                                 <>
                                     <Header {...props} />
-                                    <Component {...props} />
+                                    <Component {...props} {...componentProps} />
                                 </>
                             ) : (
                                 <Redirect to="/login" />

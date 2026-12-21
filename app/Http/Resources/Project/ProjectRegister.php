@@ -22,6 +22,7 @@ class ProjectRegister extends JsonResource
                 'dateStartRegistrations' => $this->date_start_registrations,
                 'dateEndRegistrations' => $this->date_end_registrations,
                 'administrationName' => $this->administration->name,
+                'projectTypeCodeRef' => $this->projectType->code_ref ?? null,
                 'hasParticipation' => $this->hasParticipation,
                 'isSceOrPcrProject' => $this->isSceOrPcrProject,
                 'postalcodeLink' => $this->postalcode_link,

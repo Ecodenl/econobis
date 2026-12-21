@@ -18,7 +18,8 @@ import ErrorPage from '../../components/general/ErrorPage';
 import moment from 'moment';
 import ParticipantProjectAPI from '../../api/participant-project/ParticipantProjectAPI';
 
-function RegisterProject({ match, currentSelectedContact }) {
+function RegisterProject({ match, location, currentSelectedContact }) {
+    const backLink = location?.state?.backLink || '/inschrijven-projecten';
     const { setCurrentThemeSettings } = useContext(ThemeSettingsContext);
 
     const initialRegisterValues = {
@@ -312,7 +313,7 @@ function RegisterProject({ match, currentSelectedContact }) {
                                 <>
                                     <Row>
                                         <ButtonGroup aria-label="register" className="w-button-group-left">
-                                            <Link to={`/inschrijven-projecten`}>
+                                            <Link to={backLink}>
                                                 <Button className={'w-button'} size="sm">
                                                     Ga terug
                                                 </Button>

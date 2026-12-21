@@ -18,6 +18,7 @@ class ProjectTypesSeeder extends Seeder
             ['id' => 6, 'name' => 'Obligatie', 'code_ref' => 'obligation', 'is_active' => 1],
             ['id' => 7, 'name' => 'Kapitaal', 'code_ref' => 'capital', 'is_active' => 1],
             ['id' => 8, 'name' => 'Postcoderoos kapitaal', 'code_ref' => 'postalcode_link_capital', 'is_active' => 1],
+            ['id' => 9, 'name' => 'Energiegemeenschap', 'code_ref' => 'energy_community', 'is_active' => 1],
         ];
 
         foreach ($projectTypes as $projectType) {

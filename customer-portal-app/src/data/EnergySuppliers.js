@@ -22,6 +22,7 @@ export default [
     { id: 42, name: 'Energiebesteding' },
     { id: 5, name: 'Energiedirect' },
     { id: 21, name: 'Energieflex' },
+    { id: 85, name: 'Energiek' },
     { id: 37, name: 'Energyhouse' },
     { id: 49, name: 'EnergyZero' },
     { id: 52, name: 'EnerZie' },

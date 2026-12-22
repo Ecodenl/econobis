@@ -10,6 +10,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="backend-url" content="{{ config('app.url') }}">
+    <meta name="sc-nonce" content="{{ $cspNonce }}">
     <link rel="icon" href="{{ $faviconUrl }}?v={{ $version }}">
 
     <title>Econobis</title>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Provider } from 'react-redux';
+import { NonceProvider } from 'react-select';
 import AppRoutes from './router';
 import 'react-tooltip/dist/react-tooltip.css'; // Load before custom style.scss to allow styling overrides
 import './styles/style.scss';
@@ -11,6 +12,7 @@ import { createRoot } from 'react-dom/client';
 
 const store = require('./store/configureStore').configure();
 const token = localStorage.getItem('access_token');
+const cspNonce = document.querySelector('meta[name="sc-nonce"]')?.content;
 
 if (token) {
     store.dispatch(authActions.authSuccess());
@@ -30,9 +32,11 @@ const fetchConfig = async () => {
 const isIE = /*@cc_on!@*/ false || !!document.documentMode;
 
 const App = () => (
-    <Provider store={store}>
-        <AppRoutes />
-    </Provider>
+    <NonceProvider nonce={cspNonce}>
+        <Provider store={store}>
+            <AppRoutes />
+        </Provider>
+    </NonceProvider>
 );
 
 const IEPage = () => (

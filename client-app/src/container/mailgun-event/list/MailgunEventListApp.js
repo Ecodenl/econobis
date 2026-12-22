@@ -165,17 +165,11 @@ export default function MailgunEventListApp() {
                                 <FaInfoCircle
                                     color={'blue'}
                                     size={'15px'}
-                                    data-tooltip-content={
-                                        'De mailgun logs worden elke nacht opgehaald,<br>je kan op het ververs icoontje klikken om direct de meest recente logs op te halen'
-                                    }
+                                    data-tooltip-content={`De mailgun logs worden elke nacht opgehaald,
+je kan op het ververs icoontje klikken om direct de meest recente logs op te halen`}
                                     data-tooltip-id={`tooltip-note`}
                                 />
-                                <Tooltip
-                                    id={`tooltip-note`}
-                                    float={true}
-                                    place="right"
-                                    disableStyleInjection="core"
-                                />
+                                <Tooltip id={`tooltip-note`} float={true} place="right" disableStyleInjection="core" />
                                 &nbsp;
                                 <FaQuestionCircle
                                     color={'blue'}

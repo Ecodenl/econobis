@@ -170,8 +170,7 @@ const ProjectFormViewGeneral = ({
                                     value={addressNumberSeries}
                                     size={'col-sm-5'}
                                     name={'addressNumberSeries'}
-                                    textToolTip={`Voor huisnummergebied geef de huisnummers op gescheiden door een comma(,). Gebruik geen spaties. Gebruik een koppelteken (-) voor huisnummer toevoegingen.
-                                      Voor huisnummer reeksen gebruik dubbelpunt (:). Voorbeeld: 1,2,4-10,11-a,11-b`}
+                                    textToolTip={`Voor huisnummergebied geef de huisnummers op gescheiden door een comma(,). Gebruik geen spaties. Gebruik een koppelteken (-) voor huisnummer toevoegingen. Voor huisnummer reeksen gebruik dubbelpunt (:). Voorbeeld: 1,2,4-10,11-a,11-b`}
                                 />
                             ) : (
                                 <div className="form-group col-sm-6" />

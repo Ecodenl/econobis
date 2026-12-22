@@ -248,21 +248,13 @@ const AdministrationDetailsFormGeneralView = props => {
                                         dateSyncTwinfieldContacts ? moment(dateSyncTwinfieldContacts).format('L') : ''
                                     }
                                     name={'dateSyncTwinfieldContacts'}
-                                    textToolTip={`Na het maken van de koppeling worden contacten met een nota in Econobis
-                                        aangemaakt in Twinfield vanaf deze datum (op basis van nota datum). De nota’s
-                                        uit Econobis worden niet overgezet. In Twinfield kunnen vervolgens oude nota’s
-                                        worden gekoppeld. Als deze datum leeg blijft dan begint de synchronisatie vanaf
-                                        de eerste datum van niet betaald nota’s synchroniseren. Deze synchronisatie
-                                        draait ook automatisch nachts.`}
+                                    textToolTip={`Na het maken van de koppeling worden contacten met een nota in Econobis aangemaakt in Twinfield vanaf deze datum (op basis van nota datum). De nota’s uit Econobis worden niet overgezet. In Twinfield kunnen vervolgens oude nota’s worden gekoppeld. Als deze datum leeg blijft dan begint de synchronisatie vanaf de eerste datum van niet betaald nota’s synchroniseren. Deze synchronisatie draait ook automatisch nachts.`}
                                 />
                                 <ViewText
                                     label={"Nota's in behandeling"}
                                     value={pendingInvoicesPresent ? 'Ja' : 'Nee'}
                                     name={'pendingInvoicesPresent'}
-                                    textToolTip={`Nota's in behandeling zijn nota's met status 'Wordt definitief gemaakt',
-                                     'Fout bij maken', 'Wordt verstuurd', 'Opnieuw te verzenden' of 'Wordt opnieuw verstuurd'.
-                                      Zolang er nota's in behandeling zijn kunnen de datums "Synchroniseer nota's vanaf"
-                                      en "Synchroniseer betalingen vanaf" niet gewijzigd worden.`}
+                                    textToolTip={`Nota's in behandeling zijn nota's met status 'Wordt definitief gemaakt', 'Fout bij maken', 'Wordt verstuurd', 'Opnieuw te verzenden' of 'Wordt opnieuw verstuurd'. Zolang er nota's in behandeling zijn kunnen de datums "Synchroniseer nota's vanaf" en "Synchroniseer betalingen vanaf" niet gewijzigd worden.`}
                                 />
                             </div>
                             <div className="row">
@@ -272,9 +264,7 @@ const AdministrationDetailsFormGeneralView = props => {
                                         dateSyncTwinfieldInvoices ? moment(dateSyncTwinfieldInvoices).format('L') : ''
                                     }
                                     name={'dateSyncTwinfieldInvoices'}
-                                    textToolTip={`Niet betaalde nota’s, incl. de contacten worden vanaf deze datum (op basis van
-                                            nota datum) gesynchroniseerd met Twinfield. De datum kan niet liggen na de datum van de oudste gesynchroniseerde
-                                            nota. Deze synchronisatie moet handmatig aangevraagd worden.`}
+                                    textToolTip={`Niet betaalde nota’s, incl. de contacten worden vanaf deze datum (op basis van nota datum) gesynchroniseerd met Twinfield. De datum kan niet liggen na de datum van de oudste gesynchroniseerde nota. Deze synchronisatie moet handmatig aangevraagd worden.`}
                                 />
                                 <ViewText
                                     label={'Oudste nota datum gesynchroniseerd met Twinfield'}

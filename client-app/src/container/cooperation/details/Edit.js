@@ -518,8 +518,7 @@ Deze tarieven kunnen voorals nog alleen via de API worden ingeschoten met waarde
                                 value={values.showExternalUrlForContacts}
                                 onChangeAction={e => setFieldValue('showExternalUrlForContacts', e.target.checked)}
                                 size={'col-sm-5'}
-                                textToolTip={`Met deze knop krijg je de optie om op de Contacten pagina via een button naar een externe
-                             contactpagina te gaan zoals econobisbuurtaanpak.nl`}
+                                textToolTip={`Met deze knop krijg je de optie om op de Contacten pagina via een button naar een externe contactpagina te gaan zoals econobisbuurtaanpak.nl`}
                             />
                         </div>
                         {values.showExternalUrlForContacts ? (

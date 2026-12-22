@@ -103,6 +103,9 @@ h5, .h5 {
 .react-tooltip {
     z-index: 999;
     max-width: min(400px, calc(100vw - 32px));
-    white-space: normal;
+    white-space: pre-line;
     overflow-wrap: break-word;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.4;
 }

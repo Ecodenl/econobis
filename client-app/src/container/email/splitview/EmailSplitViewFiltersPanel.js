@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 export default function EmailSplitViewFiltersPanel({ filters, setFilters, activeMailboxes, eigenOpenstaand }) {
     const statuses = useSelector(state => state.systemData.emailStatuses);
@@ -93,17 +93,16 @@ export default function EmailSplitViewFiltersPanel({ filters, setFilters, active
                                             <FaInfoCircle
                                                 color={'white'}
                                                 size={'15px'}
-                                                data-tip={
+                                                data-tooltip-content={
                                                     'Er wordt hier alleen gezocht in de eerste 150 tekens van het onderwerp.'
                                                 }
-                                                data-for={`tooltip-subject-filter`}
+                                                data-tooltip-id={`tooltip-subject-filter`}
                                             />
-                                            <ReactTooltip
+                                            <Tooltip
                                                 id={`tooltip-subject-filter`}
-                                                effect="float"
+                                                float={true}
                                                 place="right"
-                                                multiline={true}
-                                                aria-haspopup="true"
+                                                disableStyleInjection="core"
                                             />
                                         </span>
                                     </th>
@@ -128,15 +127,14 @@ export default function EmailSplitViewFiltersPanel({ filters, setFilters, active
                                             <FaInfoCircle
                                                 color={'white'}
                                                 size={'15px'}
-                                                data-tip={'Bij veel emails kan deze filter lang duren.'}
-                                                data-for={`tooltip-to-filter`}
+                                                data-tooltip-content={'Bij veel emails kan deze filter lang duren.'}
+                                                data-tooltip-id={`tooltip-to-filter`}
                                             />
-                                            <ReactTooltip
+                                            <Tooltip
                                                 id={`tooltip-to-filter`}
-                                                effect="float"
+                                                float={true}
                                                 place="right"
-                                                multiline={true}
-                                                aria-haspopup="true"
+                                                disableStyleInjection="core"
                                             />
                                         </span>
                                     </th>
@@ -225,17 +223,16 @@ export default function EmailSplitViewFiltersPanel({ filters, setFilters, active
                                                 <FaInfoCircle
                                                     color={'blue'}
                                                     size={'15px'}
-                                                    data-tip={
+                                                    data-tooltip-content={
                                                         'Je ziet hier alle mailtjes gekoppeld aan jou als verantwoordelijke die niet status “afgehandeld” hebben.\nAls je afgehandelde mailtjes wil zien of mailtjes niet specifiek gekoppeld aan jou moet je de "Filter wissen" knop aanklikken.'
                                                     }
-                                                    data-for={`tooltip-${name}`}
+                                                    data-tooltip-id={`tooltip-${name}`}
                                                 />
-                                                <ReactTooltip
+                                                <Tooltip
                                                     id={`tooltip-${name}`}
-                                                    effect="float"
+                                                    float={true}
                                                     place="right"
-                                                    multiline={true}
-                                                    aria-haspopup="true"
+                                                    disableStyleInjection="core"
                                                 />
                                             </span>
                                         </th>

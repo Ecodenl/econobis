@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Select from 'react-select';
 import { FaInfoCircle, FaTimesCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 import ButtonText from '../button/ButtonText';
 
 const InputReactSelect_3_6 = props => {
@@ -88,15 +88,14 @@ const InputReactSelect_3_6 = props => {
                         <FaInfoCircle
                             color={'blue'}
                             size={'15px'}
-                            data-tip={textToolTip}
-                            data-for={`tooltip-${name}`}
+                            data-tooltip-content={textToolTip}
+                            data-tooltip-id={`tooltip-${name}`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-${name ? name : id}`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                         &nbsp;
                     </div>

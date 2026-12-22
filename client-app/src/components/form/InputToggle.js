@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Toggle from 'react-toggle';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 import moment from 'moment/moment';
 
 const InputToggle = props => {
@@ -48,13 +48,12 @@ const InputToggle = props => {
             </div>
             {textToolTip && (
                 <div className="col-sm-1">
-                    <FaInfoCircle color={'blue'} size={'15px'} data-tip={textToolTip} data-for={`tooltip-${name}`} />
-                    <ReactTooltip
+                    <FaInfoCircle color={'blue'} size={'15px'} data-tooltip-content={textToolTip} data-tooltip-id={`tooltip-${name}`} />
+                    <Tooltip
                         id={`tooltip-${name}`}
-                        effect="float"
+                        float={true}
                         place="right"
-                        multiline={true}
-                        aria-haspopup="true"
+                        disableStyleInjection="core"
                     />
                 </div>
             )}

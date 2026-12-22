@@ -1,6 +1,7 @@
 import React from 'react';
 import { Provider } from 'react-redux';
 import AppRoutes from './router';
+import 'react-tooltip/dist/react-tooltip.css'; // Load before custom style.scss to allow styling overrides
 import './styles/style.scss';
 import 'moment/locale/nl';
 import 'bootstrap-sass';

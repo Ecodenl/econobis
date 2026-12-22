@@ -52,12 +52,7 @@ function ProjectList(props) {
     useEffect(() => {
         const hasSceOrPcr = contactProjectsArray.some(function(project) {
             const isEnergyCommunity = project.projectTypeCodeRef === 'energy_community';
-            const inCategory =
-                props.listCategory === 'energy-communities'
-                    ? isEnergyCommunity
-                    : props.listCategory === 'projects'
-                    ? !isEnergyCommunity
-                    : true;
+            const inCategory = props.listCategory === 'energy-communities' ? isEnergyCommunity : props.listCategory === 'projects' ? !isEnergyCommunity : true;
             return inCategory && project.isSceOrPcrProject;
         });
         setSceOrPcrProjectsAvailable(hasSceOrPcr);
@@ -165,12 +160,7 @@ function ProjectList(props) {
                                                         <>
                                                             {!project.hasParticipation &&
                                                             project.allowRegisterToProject ? (
-                                                                <Link
-                                                                    to={{
-                                                                        pathname: `/project/${project.id}`,
-                                                                        state: { backLink },
-                                                                    }}
-                                                                >
+                                                                <Link to={{ pathname: `/project/${project.id}`, state: { backLink }, }}>
                                                                     {project.name}
                                                                 </Link>
                                                             ) : (

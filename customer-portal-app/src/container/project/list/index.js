@@ -8,7 +8,7 @@ import LoadingView from '../../../components/general/LoadingView';
 import ContactAPI from '../../../api/contact/ContactAPI';
 import { PortalUserConsumer } from '../../../context/PortalUserContext';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 import rebaseContact from '../../../helpers/RebaseContact';
 import PersonalAddressEdit from './address-person/Edit';
 import OrganisationAddressEdit from './address-organisation/Edit';
@@ -180,15 +180,16 @@ function ProjectList(props) {
                                                                         <FaInfoCircle
                                                                             color={'blue'}
                                                                             size={'15px'}
-                                                                            data-tip={`${project.textNotAllowedRegisterToProject}`}
-                                                                            data-for={`project-${project.id}`}
+                                                                            data-tooltip-content={
+                                                                                project.textNotAllowedRegisterToProject
+                                                                            }
+                                                                            data-tooltip-id={`project-${project.id}`}
                                                                         />
-                                                                        <ReactTooltip
+                                                                        <Tooltip
                                                                             id={`project-${project.id}`}
-                                                                            effect="float"
+                                                                            float={true}
                                                                             place="bottom"
-                                                                            multiline={true}
-                                                                            aria-haspopup="true"
+                                                                            disableStyleInjection="core"
                                                                         />
                                                                     </>
                                                                 ) : (

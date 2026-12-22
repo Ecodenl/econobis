@@ -394,3 +394,8 @@ h3 {
   display: flex;
   align-items: center;
 }
+
+/* Ensure react-tooltip appears above form elements */
+.react-tooltip {
+  z-index: 999;
+}

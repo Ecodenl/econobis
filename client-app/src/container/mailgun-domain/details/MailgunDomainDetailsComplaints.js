@@ -114,19 +114,14 @@ export default function MailgunDomainDetailsComplaints({ mailgunDomainId }) {
                         color={'blue'}
                         size={'15px'}
                         data-tooltip-content={
-                            'Deze lijst toont e-mailadressen waarbij de ontvanger het ontvangen mailtje van jullie domein als spam heeft gemarkeerd.' +
-                            '<br>Mailgun stuurt geen e-mail meer aan dit adres e-mail, om jouw e-mail reputatie te beschermen.' +
-                            '<br>Als je een regel uit deze lijst verwijdert d.m.v. het prullenbakje stuurt Mailgun weer e-mail aan dit adres.' +
-                            '<br>Let op: doe dit alleen bij e-mailadressen waarvan je weet dat de ontvanger inmiddels heeft gemarkeerd dat jullie mail geen spam is (e-mailadres is toegevoegd aan vertrouwde afzenders of gemarkeerd als ‘geen spam’).'
+                            'Deze lijst toont e-mailadressen waarbij de ontvanger het ontvangen mailtje van jullie domein als spam heeft gemarkeerd.\n' +
+                            'Mailgun stuurt geen e-mail meer aan dit adres e-mail, om jouw e-mail reputatie te beschermen.\n' +
+                            'Als je een regel uit deze lijst verwijdert d.m.v. het prullenbakje stuurt Mailgun weer e-mail aan dit adres.\n' +
+                            'Let op: doe dit alleen bij e-mailadressen waarvan je weet dat de ontvanger inmiddels heeft gemarkeerd dat jullie mail geen spam is (e-mailadres is toegevoegd aan vertrouwde afzenders of gemarkeerd als ‘geen spam’).'
                         }
                         data-tooltip-id={`tooltip-note`}
                     />
-                    <Tooltip
-                        id={`tooltip-note`}
-                        float={true}
-                        place="right"
-                        disableStyleInjection="core"
-                    />
+                    <Tooltip id={`tooltip-note`} float={true} place="right" disableStyleInjection="core" />
                 </span>
                 <a role="button" className="pull-right" onClick={() => setShowNew(true)}>
                     <Icon size={14} icon={plus} />

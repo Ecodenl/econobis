@@ -5,7 +5,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import PortalDashboardWidgetOrderRow from './PortalDashboardWidgetOrderRow';
 import update from 'immutability-helper';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 const PortalDashboardWidgetOrderTable = ({
     columns,
@@ -73,15 +73,14 @@ const PortalDashboardWidgetOrderTable = ({
                                                 <FaInfoCircle
                                                     color={'white'}
                                                     size={'15px'}
-                                                    data-tip={`Je kunt de volgorde van de widgets aanpassen door deze te slepen.`}
-                                                    data-for={`tooltip-order`}
+                                                    data-tooltip-content={`Je kunt de volgorde van de widgets aanpassen door deze te slepen.`}
+                                                    data-tooltip-id={`tooltip-order`}
                                                 />
-                                                <ReactTooltip
+                                                <Tooltip
                                                     id={`tooltip-order`}
-                                                    effect="float"
+                                                    float={true}
                                                     place="right"
-                                                    multiline={true}
-                                                    aria-haspopup="true"
+                                                    disableStyleInjection="core"
                                                 />
                                             </span>
                                         </th>

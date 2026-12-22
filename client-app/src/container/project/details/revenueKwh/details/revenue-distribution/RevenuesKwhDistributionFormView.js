@@ -3,7 +3,7 @@ import moment from 'moment/moment';
 import MoneyPresenter from '../../../../../../helpers/MoneyPresenter';
 import validator from 'validator';
 import { FaCheckCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 moment.locale('nl');
 
 const RevenuesKwhDistributionFormView = props => {
@@ -125,7 +125,7 @@ const RevenuesKwhDistributionFormView = props => {
                         <FaCheckCircle
                             color={'green'}
                             size={'15px'}
-                            data-tip={
+                            data-tooltip-content={
                                 'Rapport Deelnemer gemaakt op ' +
                                 moment(dateParticipantReport).format('L') +
                                 '. Verwerkingsperiode t/m ' +
@@ -133,14 +133,13 @@ const RevenuesKwhDistributionFormView = props => {
                                 ' t/m ' +
                                 moment(endDateParticipantReport).format('L')
                             }
-                            data-for={`tooltip-remark`}
+                            data-tooltip-id={`tooltip-remark`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-remark`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                     </>
                 ) : null}

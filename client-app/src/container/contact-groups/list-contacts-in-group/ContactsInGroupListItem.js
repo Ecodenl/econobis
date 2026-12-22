@@ -7,7 +7,7 @@ import Icon from 'react-icons-kit';
 import { pencil } from 'react-icons-kit/fa/pencil';
 import { trash } from 'react-icons-kit/fa/trash';
 import { FaExclamationCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 // Functionele wrapper voor de class component
 const ContactsInGroupListItemWrapper = props => {
@@ -115,17 +115,16 @@ class ContactsInGroupListItem extends Component {
                                 <FaExclamationCircle
                                     color={'red'}
                                     size={'15px'}
-                                    data-tip={
+                                    data-tooltip-content={
                                         'Laatste (fout) melding synchronistatie Laposta: ' + lapostaLastErrorMessage
                                     }
-                                    data-for={`tooltip-lapostaLastErrorMessage`}
+                                    data-tooltip-id={`tooltip-lapostaLastErrorMessage`}
                                 />
-                                <ReactTooltip
+                                <Tooltip
                                     id={`tooltip-lapostaLastErrorMessage`}
-                                    effect="float"
+                                    float={true}
                                     place="right"
-                                    multiline={true}
-                                    aria-haspopup="true"
+                                    disableStyleInjection="core"
                                 />
                             </>
                         ) : null}

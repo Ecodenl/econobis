@@ -4,6 +4,7 @@ import './css/normalize.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'react-day-picker/lib/style.css';
 import './css/webflow.css';
+import 'react-tooltip/dist/react-tooltip.css'; // Load before custom econobis.webflow.css to allow styling overrides
 import './css/econobis.webflow.css';
 import App from './App';
 import * as serviceWorker from './serviceWorker';

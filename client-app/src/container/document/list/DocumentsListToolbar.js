@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import ButtonIcon from '../../../components/button/ButtonIcon';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 const DocumentsListToolbar = props => {
     const navigate = useNavigate();
@@ -53,7 +53,7 @@ const DocumentsListToolbar = props => {
                             <FaInfoCircle
                                 color={'blue'}
                                 size={'15px'}
-                                data-tip={`Deze pagina is voor overzichten van documenten.<br/>
+                                data-tooltip-content={`Deze pagina is voor overzichten van documenten.<br/>
 Het uploaden van documenten kan alleen vanaf de pagina waarvoor je wilt uploaden.<br/>
 Let op: Deze pagina's zijn via individuele contacten allemaal ook bereikbaar vanaf: Menu > Contacten > Open contact > Groene knoppen rechts op de pagina scherm<br/>
 Voor Contacten: Menu > Contacten > Open contact<br/>
@@ -70,14 +70,13 @@ Voor Taak: Menu > Taken > Open taak<br/>
 Voor Notities: Menu > Taken > Notities (pijltje achter taken in menu) > Open notitie<br/>
 Voor Woningdossier: Menu > Energiebesparing > Woningdossiers > Open woningdossier<br/>
 Voor Maatregel: Menu > Energiebesparing > Maatregelen > Open maatregel<br/>`}
-                                data-for={'tooltip-new-document'}
+                                data-tooltip-id={'tooltip-new-document'}
                             />
-                            <ReactTooltip
+                            <Tooltip
                                 id={'tooltip-new-document'}
-                                effect="float"
+                                float={true}
                                 place="bottom"
-                                multiline={true}
-                                aria-haspopup="true"
+                                disableStyleInjection="core"
                             />
                         </span>
                     )}

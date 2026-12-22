@@ -10,7 +10,7 @@ import ButtonText from '../../../components/button/ButtonText';
 import InputText from '../../../components/form/InputText';
 import Modal from '../../../components/modal/Modal';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 export default function MailgunDomainDetailsComplaints({ mailgunDomainId }) {
     const [isLoading, setLoading] = useState(true);
@@ -113,20 +113,19 @@ export default function MailgunDomainDetailsComplaints({ mailgunDomainId }) {
                     <FaInfoCircle
                         color={'blue'}
                         size={'15px'}
-                        data-tip={
+                        data-tooltip-content={
                             'Deze lijst toont e-mailadressen waarbij de ontvanger het ontvangen mailtje van jullie domein als spam heeft gemarkeerd.' +
                             '<br>Mailgun stuurt geen e-mail meer aan dit adres e-mail, om jouw e-mail reputatie te beschermen.' +
                             '<br>Als je een regel uit deze lijst verwijdert d.m.v. het prullenbakje stuurt Mailgun weer e-mail aan dit adres.' +
                             '<br>Let op: doe dit alleen bij e-mailadressen waarvan je weet dat de ontvanger inmiddels heeft gemarkeerd dat jullie mail geen spam is (e-mailadres is toegevoegd aan vertrouwde afzenders of gemarkeerd als ‘geen spam’).'
                         }
-                        data-for={`tooltip-note`}
+                        data-tooltip-id={`tooltip-note`}
                     />
-                    <ReactTooltip
+                    <Tooltip
                         id={`tooltip-note`}
-                        effect="float"
+                        float={true}
                         place="right"
-                        multiline={true}
-                        aria-haspopup="true"
+                        disableStyleInjection="core"
                     />
                 </span>
                 <a role="button" className="pull-right" onClick={() => setShowNew(true)}>

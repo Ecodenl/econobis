@@ -1,13 +1,5 @@
 # Econobis
 
-<a href="https://github.com/DevExpress/testcafe">
-    <img alt="Tested with TestCafe" src="https://img.shields.io/badge/tested%20with-TestCafe-2fa4cf.svg">
-</a>
-
-<a href="https://phpunit.de/">
-    <img alt="Tested with PHPUnit" src="https://img.shields.io/badge/tested%20with-PHPUnit-green.svg">
-</a>
-
 <a href="https://php.net/">
     <img alt="PHP 8.2 or higher" src="https://img.shields.io/badge/php-%3E%3D%208.2-8892BF.svg">
 </a>
@@ -116,6 +108,19 @@ De exacte PHP- en packagevereisten zijn vastgelegd in
 frontendapplicaties.
 
 Gebruik bij voorkeur de vastgelegde dependencies uit de lockbestanden.
+
+### Versienummers frontendapplicaties
+
+Het `version`-veld in de `package.json`-bestanden van beide
+frontendapplicaties geeft aan bij welke Econobis-release de
+packageconfiguratie voor het laatst is gewijzigd.
+
+Dit versienummer wordt alleen bijgewerkt wanneer `package.json`
+inhoudelijk wordt gewijzigd, niet bij iedere Econobis-release.
+Werk daarbij ook de versie in `package-lock.json` bij.
+
+Browsercachebeheer staat los van dit versienummer en verloopt
+via de gehashte bestandsnamen van de frontend-builds.
 
 Gebruik voor een reguliere installatie daarom:
 

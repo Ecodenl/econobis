@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { FaInfoCircle } from 'react-icons/fa';
 import { FaTimesCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 const InputText = props => {
     const {
@@ -73,15 +73,14 @@ const InputText = props => {
                             <FaInfoCircle
                                 color={'blue'}
                                 size={'15px'}
-                                data-tip={textToolTip}
-                                data-for={`tooltip-${name ? name : id}`}
+                                data-tooltip-content={textToolTip}
+                                data-tooltip-id={`tooltip-${name ? name : id}`}
                             />
-                            <ReactTooltip
+                            <Tooltip
                                 id={`tooltip-${name ? name : id}`}
-                                effect="float"
+                                float={true}
                                 place="right"
-                                multiline={true}
-                                aria-haspopup="true"
+                                disableStyleInjection="core"
                             />
                             &nbsp;
                         </>
@@ -91,15 +90,14 @@ const InputText = props => {
                             <FaTimesCircle
                                 color={'red'}
                                 size={'15px'}
-                                data-tip={textClearOrDelete}
-                                data-for={`clearOrDelete-${name}`}
+                                data-tooltip-content={textClearOrDelete}
+                                data-tooltip-id={`clearOrDelete-${name}`}
                             />
-                            <ReactTooltip
+                            <Tooltip
                                 id={`clearOrDelete-${name}`}
-                                effect="float"
+                                float={true}
                                 place="right"
-                                multiline={true}
-                                aria-haspopup="true"
+                                disableStyleInjection="core"
                             />
                         </span>
                     )}

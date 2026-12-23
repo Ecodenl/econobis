@@ -10,7 +10,7 @@ import MailgunEventListItem from './MailgunEventListItem';
 import getAxiosInstance from '../../../api/default-setup/AxiosInstance';
 import DataTablePagination from '../../../components/dataTable/DataTablePagination';
 import { FaInfoCircle, FaQuestionCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 export default function MailgunEventListApp() {
     const perPage = 100;
@@ -165,18 +165,11 @@ export default function MailgunEventListApp() {
                                 <FaInfoCircle
                                     color={'blue'}
                                     size={'15px'}
-                                    data-tip={
-                                        'De mailgun logs worden elke nacht opgehaald,<br>je kan op het ververs icoontje klikken om direct de meest recente logs op te halen'
-                                    }
-                                    data-for={`tooltip-note`}
+                                    data-tooltip-content={`De mailgun logs worden elke nacht opgehaald,
+je kan op het ververs icoontje klikken om direct de meest recente logs op te halen`}
+                                    data-tooltip-id={`tooltip-note`}
                                 />
-                                <ReactTooltip
-                                    id={`tooltip-note`}
-                                    effect="float"
-                                    place="right"
-                                    multiline={true}
-                                    aria-haspopup="true"
-                                />
+                                <Tooltip id={`tooltip-note`} float={true} place="right" disableStyleInjection="core" />
                                 &nbsp;
                                 <FaQuestionCircle
                                     color={'blue'}

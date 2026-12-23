@@ -17,6 +17,9 @@ module.exports = merge(common, {
         path: path.join(__dirname, '../public/js'),
         filename: '[name].[chunkhash].js',
         publicPath: './js/',
+        clean: {
+            keep: /^(langs|skins)\//,
+        },
     },
     plugins: [
         new HtmlWebpackPlugin({

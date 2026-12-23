@@ -999,6 +999,7 @@ class ExternalWebformController extends Controller
                     break;
                 case 'NAT' :
                     $this->addAddressToContact($data, $contact);
+                    $this->updatePrivacyAgreement($data, $contact);
                     $this->addPhoneNumberToContact($data, $contact);
                     $this->addContactNotesToContact($data, $contact);
                     $this->addContactToGroup($data, $contact, $ownerAndResponsibleUser);
@@ -1023,6 +1024,7 @@ class ExternalWebformController extends Controller
                     break;
                 case 'NET' :
                     $this->addEmailToContact($data, $contact);
+                    $this->updatePrivacyAgreement($data, $contact);
                     $this->addPhoneNumberToContact($data, $contact);
                     $this->addContactNotesToContact($data, $contact);
                     $this->addContactToGroup($data, $contact, $ownerAndResponsibleUser);
@@ -1048,20 +1050,18 @@ class ExternalWebformController extends Controller
                     break;
                 case 'BCB' :
                     $contact = $this->updateContact($contact, $data, $dataFreeFieldContacts, $ownerAndResponsibleUser);
-                    $address = $contact->addresses()
-                        ->where('postal_code', $data['address_postal_code'])
-                        ->where('number', $data['address_number'])
-                        ->where('addition', $data['address_addition'])
-                        ->first();
-                    if($address){
-                        $this->log('Adres gevonden bij meegegeven postcode/huisnummer: ' . $data['address_postal_code'] . ' ' . $data['address_number'] . '-' . $data['address_addition']);
-                        $this->address = $address;
-                    } elseif ($contact->primaryAddress) {
-                        $this->log('Geen adres postcode/huisnummer meegegeven of gevonden, verder met primair adres bij contact met postcode/huisnummer: ' . $contact->primaryAddress->postal_code . ' ' . $contact->primaryAddress->number . '-' . $contact->primaryAddress->addition );
+                    $this->addAddressToContact($data, $contact);
+                    if (!$this->address && $contact->primaryAddress) {
+                        $this->log(
+                            'Geen adres postcode/huisnummer meegegeven, verder met primair adres bij contact met postcode/huisnummer: '
+                            . $contact->primaryAddress->postal_code . ' '
+                            . $contact->primaryAddress->number . '-'
+                            . $contact->primaryAddress->addition
+                        );
                         $this->address = $contact->primaryAddress;
                     }
                     $note = "Webformulier " . $webform->name . ".\n\n";
-                    $note .= "Contact 'bewoner' " . $contact->full_name . " (".$contact->number.") bijgewerkt op adres 'bewoner'.\n";
+                    $note .= "Contact 'bewoner' " . $contact->full_name . " (".$contact->number.") bijgewerkt met gegevens uit webformulier.\n";
                     $note .= "Controleer contactgegevens\n";
                     $this->addTaskCheckContact($responsibleIds, $contact, $webform, $note);
                     break;
@@ -1158,6 +1158,19 @@ class ExternalWebformController extends Controller
         return $contact;
     }
 
+    protected function isBewonerContact(?Contact $contact): bool
+    {
+        return str_contains(
+            strtolower($contact?->person?->last_name ?? ''),
+            'bewoner'
+        );
+    }
+
+    protected function hasUniqueEmailAddress(string $emailAddress): bool
+    {
+        return EmailAddress::where('email', $emailAddress)->count() === 1;
+    }
+
     protected function getContactByAddressAndEmail(array $data)
     {
         $contactTypeId = $this->isPerson ? 'person' : 'organisation';
@@ -1181,6 +1194,15 @@ class ExternalWebformController extends Controller
                 if ($contactEmailQuery->count() > 0) {
                     $this->log($contactEmailQuery->count() . ' contacten gevonden met emailadres '
                         . $data['email_address']);
+                    if ($this->isPerson) {
+                        $checkContactForBewoner = $contactEmailQuery->first();
+                        if ($this->isBewonerContact($checkContactForBewoner)
+                            && $this->hasUniqueEmailAddress($data['email_address'])) {
+                            $this->contactActie = "BCB";
+                            $this->log('Contact "bewoner" gevonden op basis van emailadres, naam, adres en email bijwerken');
+                            return $checkContactForBewoner;
+                        }
+                    }
                     // add address + taak
                     $this->contactActie = "NAT";
                     $this->log('Nieuw adres maken + taak ');
@@ -1198,7 +1220,7 @@ class ExternalWebformController extends Controller
 
                 if ($this->isPerson) {
                     $checkContactForBewoner = $contactAddressQuery->first();
-                    if($checkContactForBewoner && str_contains( strtolower($checkContactForBewoner->person->last_name), 'bewoner') ){
+                    if ($this->isBewonerContact($checkContactForBewoner)) {
                         $this->contactActie = "BCB";
                         $this->log('Contact "bewoner" gevonden op basis van adres, naam en email bijwerken');
                         return $checkContactForBewoner;
@@ -1436,6 +1458,13 @@ class ExternalWebformController extends Controller
             // Gevonden op email contact.
             if ($person->count() > 0) {
                 $this->log($person->count() . ' contact gevonden op emailadres ' . $data['email_address']);
+                $checkContactForBewoner = $person->first()->contact;
+                if ($this->isBewonerContact($checkContactForBewoner)
+                    && $this->hasUniqueEmailAddress($data['email_address'])) {
+                    $this->contactActie = "BCB";
+                    $this->log('Contact "bewoner" gevonden op basis van emailadres, naam en email bijwerken');
+                    return $checkContactForBewoner;
+                }
                 // Controle contact taak
                 $this->contactActie = "CCT";
                 return $person->first()->contact;
@@ -1978,6 +2007,50 @@ class ExternalWebformController extends Controller
         return $contact;
     }
 
+    /**
+     * Bepaal welke privacybeleidvelden bij een bestaand contact
+     * moeten worden bijgewerkt.
+     * Een bestaande akkoorddatum wordt nooit overschreven.
+     */
+    protected function getPrivacyAgreementUpdateFields(array $data, Contact $contact): array
+    {
+        $updateFields = [];
+
+        if (!$data['did_agree_avg'] && !$data['date_did_agree_avg']) {
+            return $updateFields;
+        }
+
+        if (!$contact->did_agree_avg) {
+            $updateFields['did_agree_avg'] = true;
+        }
+
+        if (!$contact->date_did_agree_avg) {
+            $updateFields['date_did_agree_avg'] = $data['date_did_agree_avg']
+                ? Carbon::make($data['date_did_agree_avg'])
+                : Carbon::now();
+        }
+
+        return $updateFields;
+    }
+
+    /**
+     * Akkoord privacybeleid bijwerken bij contactacties NAT en NET.
+     */
+    protected function updatePrivacyAgreement(array $data, Contact $contact): void
+    {
+        $updateFields = $this->getPrivacyAgreementUpdateFields($data, $contact);
+
+        if (empty($updateFields)) {
+            return;
+        }
+
+        $this->log('Akkoord privacybeleid bijgewerkt bij contact ' . $contact->id
+            . ': ' . implode(', ', array_keys($updateFields)));
+
+        $updateFields['updated_with'] = 'webform';
+        $contact->update($updateFields);
+    }
+
     protected function updateContact(Contact $contact, array $data, ?array $dataFreeFieldContacts, User $ownerAndResponsibleUser)
     {
         $ownerAndResponsibleUser->occupation = '@webform-update@';
@@ -2013,14 +2086,8 @@ class ExternalWebformController extends Controller
         if ($this->isOrganisation) {
             $this->log('Er is een organisatienaam meegegeven; organisatie bijwerken.');
 
-            $contactUpdateArray = [];
+            $contactUpdateArray = $this->getPrivacyAgreementUpdateFields($data, $contact);
 
-            if($data['did_agree_avg']){
-                $contactUpdateArray['did_agree_avg'] = (bool)$data['did_agree_avg'];
-            }
-            if($data['date_did_agree_avg']){
-                $contactUpdateArray['date_did_agree_avg'] = Carbon::make($data['date_did_agree_avg']);
-            }
             if($data['is_collect_mandate']){
                 $contactUpdateArray['is_collect_mandate'] = $isCollectMandate;
                 $contactUpdateArray['collect_mandate_code'] = $isCollectMandate ? $data['collect_mandate_code'] : '';
@@ -2074,14 +2141,9 @@ class ExternalWebformController extends Controller
 
         // Hoofdcontact is een persoon (ook bij een VvE-aanmelding).
         $this->log('Hoofdcontact is een persoon; persoon bijwerken.');
-        $contactUpdateArray = [];
 
-        if($data['did_agree_avg']){
-            $contactUpdateArray['did_agree_avg'] = (bool)$data['did_agree_avg'];
-        }
-        if($data['date_did_agree_avg']){
-            $contactUpdateArray['date_did_agree_avg'] = Carbon::make($data['date_did_agree_avg']);
-        }
+        $contactUpdateArray = $this->getPrivacyAgreementUpdateFields($data, $contact);
+
         if($data['is_collect_mandate']){
             $contactUpdateArray['is_collect_mandate'] = $isCollectMandate;
             $contactUpdateArray['collect_mandate_code'] = $isCollectMandate ? $data['collect_mandate_code'] : '';

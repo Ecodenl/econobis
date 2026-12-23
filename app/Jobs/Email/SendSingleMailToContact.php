@@ -78,6 +78,9 @@ class SendSingleMailToContact extends SendSingleMail
 
         if ($email->task) {
             $string = TemplateVariableHelper::replaceTemplateVariables($string, 'taak', $email->task);
+            if ($email->task->opportunity) {
+                $string = TemplateVariableHelper::replaceTemplateVariables($string, 'kans', $email->task->opportunity);
+            }
         }
         if ($email->intake) {
             $string = TemplateVariableHelper::replaceTemplateVariables($string, 'intake', $email->intake);

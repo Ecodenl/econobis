@@ -7,7 +7,7 @@ import { connect } from 'react-redux';
 import Icon from 'react-icons-kit';
 import { eye } from 'react-icons-kit/fa/eye';
 import { FaExclamationCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 const RevenuesListFormView = ({
     revenue: revenueDetails,
@@ -68,15 +68,14 @@ const RevenuesListFormView = ({
                         <FaExclamationCircle
                             color={'red'}
                             size={'15px'}
-                            data-tip={'Bijwerken noodzakelijk'}
-                            data-for={`tooltip-concept-to-update`}
+                            data-tooltip-content={'Bijwerken noodzakelijk'}
+                            data-tooltip-id={`tooltip-concept-to-update`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-concept-to-update`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                     </>
                 )}

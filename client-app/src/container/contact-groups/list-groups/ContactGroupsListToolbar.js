@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import ButtonIcon from '../../../components/button/ButtonIcon';
 import ButtonText from '../../../components/button/ButtonText';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 const ContactGroupsListToolbar = props => {
     const navigate = useNavigate();
@@ -35,17 +35,16 @@ const ContactGroupsListToolbar = props => {
                                 <FaInfoCircle
                                     color={'blue'}
                                     size={'15px'}
-                                    data-tip={
+                                    data-tooltip-content={
                                         'Deze knop exporteert alle groepen waarbij de optie "Meenemen in export groep rapportage" is aangevinkt. Export groep rapportage werkt alleen bij statische groepen.'
                                     }
-                                    data-for={'tooltip-export-group-report'}
+                                    data-tooltip-id={'tooltip-export-group-report'}
                                 />
-                                <ReactTooltip
+                                <Tooltip
                                     id={'tooltip-export-group-report'}
-                                    effect="float"
+                                    float={true}
                                     place="right"
-                                    multiline={true}
-                                    aria-haspopup="true"
+                                    disableStyleInjection="core"
                                 />
                             </span>
                         </>

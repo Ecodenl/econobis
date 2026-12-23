@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import AsyncCreatableSelect from 'react-select/async-creatable';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 import ButtonText from '../button/ButtonText';
 
 const AsyncSelectSet = props => {
@@ -120,15 +120,14 @@ const AsyncSelectSet = props => {
                         <FaInfoCircle
                             color={'blue'}
                             size={'15px'}
-                            data-tip={textToolTip}
-                            data-for={`tooltip-${name}`}
+                            data-tooltip-content={textToolTip}
+                            data-tooltip-id={`tooltip-${name}`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-${name ? name : id}`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                         &nbsp;
                     </div>

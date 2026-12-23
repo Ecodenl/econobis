@@ -98,3 +98,14 @@ h5, .h5 {
     padding-left: 20px;
     padding-right:20px;
 }
+
+/* Ensure tooltips appear above form elements and wrap on narrow screens */
+.react-tooltip {
+    z-index: 999;
+    max-width: min(400px, calc(100vw - 32px));
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.4;
+}

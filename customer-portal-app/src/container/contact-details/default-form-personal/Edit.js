@@ -13,7 +13,7 @@ import Row from 'react-bootstrap/Row';
 import TextBlock from '../../../components/general/TextBlock';
 import moment from 'moment';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 import InputTextDate from '../../../components/form/InputTextDate';
 import { isEmpty } from 'lodash';
 import ContactFreeFields from '../ContactFreeFields';
@@ -92,23 +92,29 @@ const DefaultContactPersonalEdit = function({
                                     <FaInfoCircle
                                         color={'blue'}
                                         size={'15px'}
-                                        data-tip={
-                                            'Je neemt deel aan een project waarvan de deelnemingen op naam zijn uitgegeven.<br />' +
-                                            'Daarom kun je jouw naam niet zelf wijzigen.<br />' +
-                                            'Overige contactgegevens kun je wel zelf aanpassen.<br />' +
-                                            'Een wijziging van rekeningnummer wordt door ons gecontroleerd.<br />' +
-                                            'Heb je vragen of wil je jouw gegevens door de beheerder laten wijzigen?<br />' +
-                                            'Kijk in het menu onder "Over ons" voor contact gegevens.'
-                                        }
-                                        data-for={`contact-${initialContact.id}`}
+                                        data-tooltip-id={`contact-${initialContact.id}`}
                                     />
-                                    <ReactTooltip
+                                    <Tooltip
                                         id={`contact-${initialContact.id}`}
-                                        effect="float"
+                                        float={true}
                                         place="right"
-                                        multiline={true}
-                                        aria-haspopup="true"
-                                    />
+                                        disableStyleInjection="core"
+                                    >
+                                        <div>
+                                            Je neemt deel aan een project waarvan de deelnemingen op naam zijn
+                                            uitgegeven.
+                                            <br />
+                                            Daarom kun je jouw naam niet zelf wijzigen.
+                                            <br />
+                                            Overige contactgegevens kun je wel zelf aanpassen.
+                                            <br />
+                                            Een wijziging van rekeningnummer wordt door ons gecontroleerd.
+                                            <br />
+                                            Heb je vragen of wil je jouw gegevens door de beheerder laten wijzigen?
+                                            <br />
+                                            Kijk in het menu onder "Over ons" voor contact gegevens.
+                                        </div>
+                                    </Tooltip>
                                 </>
                             ) : (
                                 ''
@@ -290,15 +296,14 @@ const DefaultContactPersonalEdit = function({
                                 <FaInfoCircle
                                     color={'blue'}
                                     size={'15px'}
-                                    data-tip={`Adres kan momenteel niet worden aangepast. Geef jouw adreswijziging per e-mail aan ons door.`}
-                                    data-for={`participant-${initialContact.id}`}
+                                    data-tooltip-content="Adres kan momenteel niet worden aangepast. Geef jouw adreswijziging per e-mail aan ons door."
+                                    data-tooltip-id={`participant-${initialContact.id}`}
                                 />
-                                <ReactTooltip
+                                <Tooltip
                                     id={`participant-${initialContact.id}`}
-                                    effect="float"
+                                    float={true}
                                     place="bottom"
-                                    multiline={true}
-                                    aria-haspopup="true"
+                                    disableStyleInjection="core"
                                 />
                             </>
                         ) : initialContact.blockChangeAddressNumber ? (
@@ -307,15 +312,14 @@ const DefaultContactPersonalEdit = function({
                                 <FaInfoCircle
                                     color={'blue'}
                                     size={'15px'}
-                                    data-tip={`Postcode en huisnummer is niet meer wijzigen vanwege deelname aan project op een specifiek postcodegebied met huisnummerreeks`}
-                                    data-for={`participant-${initialContact.id}`}
+                                    data-tooltip-content="Postcode en huisnummer is niet meer wijzigen vanwege deelname aan project op een specifiek postcodegebied met huisnummerreeks."
+                                    data-tooltip-id={`participant-${initialContact.id}`}
                                 />
-                                <ReactTooltip
+                                <Tooltip
                                     id={`participant-${initialContact.id}`}
-                                    effect="float"
+                                    float={true}
                                     place="bottom"
-                                    multiline={true}
-                                    aria-haspopup="true"
+                                    disableStyleInjection="core"
                                 />
                             </>
                         ) : initialContact.isParticipantSceProject || initialContact.isParticipantPcrProject ? (
@@ -324,15 +328,14 @@ const DefaultContactPersonalEdit = function({
                                 <FaInfoCircle
                                     color={'blue'}
                                     size={'15px'}
-                                    data-tip={`Postcode is niet meer wijzigen vanwege deelname aan project op een specifiek postcodegebied`}
-                                    data-for={`participant-${initialContact.id}`}
+                                    data-tooltip-content="Postcode is niet meer wijzigen vanwege deelname aan project op een specifiek postcodegebied."
+                                    data-tooltip-id={`participant-${initialContact.id}`}
                                 />
-                                <ReactTooltip
+                                <Tooltip
                                     id={`participant-${initialContact.id}`}
-                                    effect="float"
+                                    float={true}
                                     place="bottom"
-                                    multiline={true}
-                                    aria-haspopup="true"
+                                    disableStyleInjection="core"
                                 />
                             </>
                         ) : (

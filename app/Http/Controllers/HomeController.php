@@ -15,7 +15,8 @@ class HomeController extends Controller
         }
 
         return view('welcome', [
-            'clientKey' => $clientKey
+            'clientKey' => $clientKey,
+            'cspNonce' => request()->attributes->get('cspNonce'),
         ]);
     }
 }

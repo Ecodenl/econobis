@@ -141,6 +141,10 @@ class TaskWorkflowHelper
         if($this->task) {
             $subject = TemplateVariableHelper::replaceTemplateVariables($subject, 'taak', $this->task);
             $htmlBody = TemplateVariableHelper::replaceTemplateVariables($htmlBody, 'taak', $this->task);
+            if($this->task->opportunity) {
+                $subject = TemplateVariableHelper::replaceTemplateVariables($subject, 'kans', $this->task->opportunity);
+                $htmlBody = TemplateVariableHelper::replaceTemplateVariables($htmlBody, 'kans', $this->task->opportunity);
+            }
         }
 
         $htmlBody = TemplateVariableHelper::replaceTemplatePortalVariables($htmlBody,'portal' );

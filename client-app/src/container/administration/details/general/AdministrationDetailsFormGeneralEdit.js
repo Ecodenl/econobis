@@ -982,22 +982,14 @@ class AdministrationDetailsFormGeneralEdit extends Component {
                                         readOnly={this.manageUsesTwinfield == false}
                                         error={this.state.errors.dateSyncTwinfieldContacts}
                                         size={'col-sm-5'}
-                                        textToolTip={`Na het maken van de koppeling worden contacten met een nota in Econobis
-                                            aangemaakt in Twinfield vanaf deze datum (op basis van nota datum). De nota’s
-                                            uit Econobis worden niet overgezet. In Twinfield kunnen vervolgens oude nota’s
-                                            worden gekoppeld. Als deze datum leeg blijft dan begint de synchronisatie vanaf
-                                            de eerste datum van niet betaald nota’s synchroniseren. Deze synchronisatie
-                                            draait ook automatisch nachts.`}
+                                        textToolTip={`Na het maken van de koppeling worden contacten met een nota in Econobis aangemaakt in Twinfield vanaf deze datum (op basis van nota datum). De nota’s uit Econobis worden niet overgezet. In Twinfield kunnen vervolgens oude nota’s worden gekoppeld. Als deze datum leeg blijft dan begint de synchronisatie vanaf de eerste datum van niet betaald nota’s synchroniseren. Deze synchronisatie draait ook automatisch nachts.`}
                                     />
                                     <ViewText
                                         className={'col-sm-6 form-group'}
                                         label={"Nota's in behandeling"}
                                         value={pendingInvoicesPresent ? 'Ja' : 'Nee'}
                                         name={'pendingInvoicesPresent'}
-                                        textToolTip={`Nota's in behandeling zijn nota's met status 'Wordt definitief gemaakt',
-                                         'Fout bij maken', 'Wordt verstuurd', 'Opnieuw te verzenden' of 'Wordt opnieuw verstuurd'.
-                                          Zolang er nota's in behandeling zijn kunnen de datums "Synchroniseer nota's vanaf"
-                                          en "Synchroniseer betalingen vanaf" niet gewijzigd worden.`}
+                                        textToolTip={`Nota's in behandeling zijn nota's met status 'Wordt definitief gemaakt', 'Fout bij maken', 'Wordt verstuurd', 'Opnieuw te verzenden' of 'Wordt opnieuw verstuurd'. Zolang er nota's in behandeling zijn kunnen de datums "Synchroniseer nota's vanaf" en "Synchroniseer betalingen vanaf" niet gewijzigd worden.`}
                                     />
                                 </div>
                                 <div className="row">
@@ -1011,9 +1003,7 @@ class AdministrationDetailsFormGeneralEdit extends Component {
                                         readOnly={this.manageUsesTwinfield == false || pendingInvoicesPresent}
                                         error={this.state.errors.dateSyncTwinfieldInvoices}
                                         size={'col-sm-5'}
-                                        textToolTip={`Niet betaalde nota’s, incl. de contacten worden vanaf deze datum (op basis van
-                                            nota datum) gesynchroniseerd met Twinfield. De datum kan niet liggen na de datum van de oudste gesynchroniseerde
-                                            nota. Deze synchronisatie moet handmatig aangevraagd worden.`}
+                                        textToolTip={`Niet betaalde nota’s, incl. de contacten worden vanaf deze datum (op basis van nota datum) gesynchroniseerd met Twinfield. De datum kan niet liggen na de datum van de oudste gesynchroniseerde nota. Deze synchronisatie moet handmatig aangevraagd worden.`}
                                     />
                                     <ViewText
                                         className={'col-sm-6 form-group'}

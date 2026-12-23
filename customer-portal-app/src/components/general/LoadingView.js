@@ -1,6 +1,6 @@
 import React from 'react';
 import Row from 'react-bootstrap/Row';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from './ClipLoader';
 
 function Loading() {
     return (

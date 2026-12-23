@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from '../general/ClipLoader';
 import Button from 'react-bootstrap/Button';
 
 const ButtonText = ({

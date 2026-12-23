@@ -2,7 +2,7 @@ import React from 'react';
 import moment from 'moment/moment';
 import validator from 'validator';
 import { FaCheckCircle, FaInfoCircle, FaExclamationCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 moment.locale('nl');
 
 const RevenuePartsKwhDistributionFormView = props => {
@@ -141,15 +141,14 @@ const RevenuePartsKwhDistributionFormView = props => {
                         <FaInfoCircle
                             color={'blue'}
                             size={'15px'}
-                            data-tip={remarks ? remarks : 'Geen info bekend'}
-                            data-for={`tooltip-remark`}
+                            data-tooltip-content={remarks ? remarks : 'Geen info bekend'}
+                            data-tooltip-id={`tooltip-remark`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-remark`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                     </>
                 ) : null}
@@ -163,19 +162,18 @@ const RevenuePartsKwhDistributionFormView = props => {
                         <FaExclamationCircle
                             color={'red'}
                             size={'15px'}
-                            data-tip={
+                            data-tooltip-content={
                                 'Deelname rapportage bij eerdere periode (met begindatum ' +
                                 moment(previousVisiblePartNotReportedDateBegin).format('L') +
                                 ') moet eerst gemaakt worden'
                             }
-                            data-for={`tooltip-remark`}
+                            data-tooltip-id={`tooltip-remark`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-remark`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                     </>
                 ) : null}
@@ -185,7 +183,7 @@ const RevenuePartsKwhDistributionFormView = props => {
                         <FaCheckCircle
                             color={'green'}
                             size={'15px'}
-                            data-tip={
+                            data-tooltip-content={
                                 moment(dateParticipantReport).format('Y-MM-DD') === '1900-01-01'
                                     ? 'Rapport deelnemer uitgesloten om te maken'
                                     : 'Rapport deelnemer gemaakt op ' +
@@ -195,14 +193,13 @@ const RevenuePartsKwhDistributionFormView = props => {
                                       ' t/m ' +
                                       moment(endDateParticipantReport).format('L')
                             }
-                            data-for={`tooltip-remark`}
+                            data-tooltip-id={`tooltip-remark`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-remark`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                     </>
                 ) : null}
@@ -212,18 +209,17 @@ const RevenuePartsKwhDistributionFormView = props => {
                         <FaCheckCircle
                             color={'green'}
                             size={'15px'}
-                            data-tip={
+                            data-tooltip-content={
                                 'Rapport Energie leverancier gemaakt op: ' +
                                 moment(dateEnergySupplierReport).format('L')
                             }
-                            data-for={`tooltip-remark`}
+                            data-tooltip-id={`tooltip-remark`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-remark`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                     </>
                 ) : null}

@@ -107,9 +107,7 @@ class MailgunDomainDetailsFormGeneralEdit extends Component {
                                 value={isSystemMailgunDomain}
                                 onChangeAction={this.handleInputChange}
                                 size={'col-sm-5'}
-                                textToolTip={`Een systeem mailgun domain is alleen voor support gebruiker en is vooral bedoeld voor een initiele mailbox
-                                 bij het opzetten van een nieuwe cooperatie. Mailgun logs (events), bounches en complaints zullen niet opgehaald worden 
-                                 voor systeem mailgun domains.`}
+                                textToolTip={`Een systeem mailgun domain is alleen voor support gebruiker en is vooral bedoeld voor een initiele mailbox bij het opzetten van een nieuwe cooperatie. Mailgun logs (events), bounches en complaints zullen niet opgehaald worden voor systeem mailgun domains.`}
                                 disabled={!manageSystemMailgunDomain}
                             />
                         </div>

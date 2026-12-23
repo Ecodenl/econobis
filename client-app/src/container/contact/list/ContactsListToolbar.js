@@ -14,7 +14,7 @@ import { upload } from 'react-icons-kit/fa/upload';
 
 import ContactsMergeSelectedItems from './ContactsMergeSelectedItems';
 import Icon from 'react-icons-kit';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 // Functionele wrapper voor de class component
 const ContactsListToolbarWrapper = props => {
@@ -292,17 +292,16 @@ class ContactsListToolbar extends Component {
                                     <FaInfoCircle
                                         color={'blue'}
                                         size={'15px'}
-                                        data-tip={
+                                        data-tooltip-content={
                                             'Hier staan de contacten die op basis van het geselecteerde criterium als dubbel zijn gevonden.  Je kan deze ontdubbelen door op het de blauwe knop met het vinkje te klikken. (Contacten samenvoegen selectie) Als je twee contacten hebt geselecteerd kan je die samenvoegen door op de blauwe knop met twee pijltjes te klikken (Contacten samenvoegen) Hiermee worden de gegevens van het contact wat groen gemarkeerd is aangevuld. Het rood gemarkeerde contact wordt verwijderd.'
                                         }
-                                        data-for={`tooltip-note`}
+                                        data-tooltip-id={`tooltip-note`}
                                     />
-                                    <ReactTooltip
+                                    <Tooltip
                                         id={`tooltip-note`}
-                                        effect="float"
+                                        float={true}
                                         place="right"
-                                        multiline={true}
-                                        aria-haspopup="true"
+                                        disableStyleInjection="core"
                                     />
                                 </>
                             )}

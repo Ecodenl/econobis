@@ -5,7 +5,7 @@ import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import Col from 'react-bootstrap/Col';
 import DefaultContactPersonalEdit from '../../contact-details/default-form-personal/Edit';
 import { Form, Formik } from 'formik';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from '../../../components/general/ClipLoader';
 import ValidationSchemaPersonal from '../../../helpers/ValidationSchemaPersonal';
 import ValidationSchemaOrganisation from '../../../helpers/ValidationSchemaOrganisation';
 import DefaultContactOrganisationEdit from '../../contact-details/default-form-organisation/Edit';

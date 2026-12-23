@@ -5,7 +5,7 @@ import moment from 'moment';
 import DayPickerInput from 'react-day-picker/DayPickerInput';
 import MomentLocaleUtils, { formatDate, parseDate } from 'react-day-picker/moment';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 const InputDateTime = props => {
     const {
@@ -188,15 +188,14 @@ const InputDateTime = props => {
                         <FaInfoCircle
                             color={'blue'}
                             size={'15px'}
-                            data-tip={textToolTip}
-                            data-for={`tooltip-${name}`}
+                            data-tooltip-content={textToolTip}
+                            data-tooltip-id={`tooltip-${name}`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-${name}`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                     </>
                 )}

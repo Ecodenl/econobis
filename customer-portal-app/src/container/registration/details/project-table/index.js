@@ -1,8 +1,8 @@
 import React from 'react';
 import Table from 'react-bootstrap/Table';
 import valueBasedOnTypePresenter from '../../../../helpers/ValueBasedOnTypePresenter';
-import {FaInfoCircle} from "react-icons/fa";
-import ReactTooltip from "react-tooltip";
+import { FaInfoCircle } from 'react-icons/fa';
+import { Tooltip } from 'react-tooltip';
 
 function RegistrationDetailsProjectTable({ fields }) {
     if (!fields || fields.length === 0) return <p>Geen projectdetails bekend</p>;
@@ -20,15 +20,14 @@ function RegistrationDetailsProjectTable({ fields }) {
                                     <FaInfoCircle
                                         color={'blue'}
                                         size={'15px'}
-                                        data-tip={`${field.dataTip}`}
-                                        data-for={`deelname-${index}`}
+                                        data-tooltip-content={field.dataTip}
+                                        data-tooltip-id={`deelname-${index}`}
                                     />
-                                    <ReactTooltip
+                                    <Tooltip
                                         id={`deelname-${index}`}
-                                        effect="float"
+                                        float={true}
                                         place="right"
-                                        multiline={true}
-                                        aria-haspopup="true"
+                                        disableStyleInjection="core"
                                     />
                                 </>
                             ) : (

@@ -5,7 +5,7 @@ import { Field, Form, Formik } from 'formik';
 import FormLabel from 'react-bootstrap/FormLabel';
 import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import Button from 'react-bootstrap/Button';
-import { ClipLoader } from 'react-spinners';
+import ClipLoader from '../../../../components/general/ClipLoader';
 import InputTextDate from '../../../../components/form/InputTextDate';
 import moment from 'moment/moment';
 import InputTextCurrency from '../../../../components/form/InputTextCurrency';

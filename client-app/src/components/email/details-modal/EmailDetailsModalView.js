@@ -2,7 +2,7 @@ import React from 'react';
 import EmailDetailsModalLayout from './EmailDetailsModalLayout';
 import ViewText from '../../../components/form/ViewText';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 export default function EmailDetailsModalView({ email, updateEmailAttributes, createContact }) {
     return (
@@ -73,17 +73,16 @@ export default function EmailDetailsModalView({ email, updateEmailAttributes, cr
                         <FaInfoCircle
                             color={'blue'}
                             size={'15px'}
-                            data-tip={
+                            data-tooltip-content={
                                 'Let op: deze opmerking is alleen intern zichtbaar bij deze specifieke e-mail, bij latere antwoordmails is de opmerking niet te zien.'
                             }
-                            data-for={`tooltip-note`}
+                            data-tooltip-id={`tooltip-note`}
                         />
-                        <ReactTooltip
+                        <Tooltip
                             id={`tooltip-note`}
-                            effect="float"
+                            float={true}
                             place="right"
-                            multiline={true}
-                            aria-haspopup="true"
+                            disableStyleInjection="core"
                         />
                         &nbsp;
                     </div>

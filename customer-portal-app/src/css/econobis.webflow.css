@@ -394,3 +394,11 @@ h3 {
   display: flex;
   align-items: center;
 }
+
+/* Ensure tooltips appear above form elements and wrap on narrow screens */
+.react-tooltip {
+  z-index: 999;
+  max-width: min(400px, calc(100vw - 32px));
+  white-space: normal;
+  overflow-wrap: break-word;
+}

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 const ViewText = props => {
     const { label, className, id, value, link, hidden, name, textToolTip, labelSize, valueSize, url } = props;
@@ -22,15 +22,14 @@ const ViewText = props => {
                             <FaInfoCircle
                                 color={'blue'}
                                 size={'15px'}
-                                data-tip={textToolTip}
-                                data-for={`tooltip-${name}`}
+                                data-tooltip-content={textToolTip}
+                                data-tooltip-id={`tooltip-${name}`}
                             />
-                            <ReactTooltip
+                            <Tooltip
                                 id={`tooltip-${name}`}
-                                effect="float"
+                                float={true}
                                 place="right"
-                                multiline={true}
-                                aria-haspopup="true"
+                                disableStyleInjection="core"
                             />
                         </span>
                     )}
@@ -56,15 +55,14 @@ const ViewText = props => {
                             <FaInfoCircle
                                 color={'blue'}
                                 size={'15px'}
-                                data-tip={textToolTip}
-                                data-for={`tooltip-${name}`}
+                                data-tooltip-content={textToolTip}
+                                data-tooltip-id={`tooltip-${name}`}
                             />
-                            <ReactTooltip
+                            <Tooltip
                                 id={`tooltip-${name}`}
-                                effect="float"
+                                float={true}
                                 place="right"
-                                multiline={true}
-                                aria-haspopup="true"
+                                disableStyleInjection="core"
                             />
                         </span>
                     )}
@@ -84,15 +82,14 @@ const ViewText = props => {
                             <FaInfoCircle
                                 color={'blue'}
                                 size={'15px'}
-                                data-tip={textToolTip}
-                                data-for={`tooltip-${name}`}
+                                data-tooltip-content={textToolTip}
+                                data-tooltip-id={`tooltip-${name}`}
                             />
-                            <ReactTooltip
+                            <Tooltip
                                 id={`tooltip-${name}`}
-                                effect="float"
+                                float={true}
                                 place="right"
-                                multiline={true}
-                                aria-haspopup="true"
+                                disableStyleInjection="core"
                             />
                         </span>
                     )}

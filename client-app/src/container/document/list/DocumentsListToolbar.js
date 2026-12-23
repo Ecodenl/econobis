@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import ButtonIcon from '../../../components/button/ButtonIcon';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 const DocumentsListToolbar = props => {
     const navigate = useNavigate();
@@ -53,31 +53,30 @@ const DocumentsListToolbar = props => {
                             <FaInfoCircle
                                 color={'blue'}
                                 size={'15px'}
-                                data-tip={`Deze pagina is voor overzichten van documenten.<br/>
-Het uploaden van documenten kan alleen vanaf de pagina waarvoor je wilt uploaden.<br/>
-Let op: Deze pagina's zijn via individuele contacten allemaal ook bereikbaar vanaf: Menu > Contacten > Open contact > Groene knoppen rechts op de pagina scherm<br/>
-Voor Contacten: Menu > Contacten > Open contact<br/>
-Voor Groepen : Menu > Groepen beheer > Open groep<br/>
-Voor Administratie: Menu > Instellingen > Administraties<br/>
-Voor Campagne: Menu > Marketing > Open campagne<br/>
-Voor Kans : Menu > Energie besparing > Kansen > Open kans<br/>
-Voor Offerteverzoek : Menu > Energie besparing > Kansacties > Open verzoek<br/>
-Voor Project : Menu > Projecten > Open project<br/>
-Voor Deelnemer Project: Menu > Projecten > Open project > Open deelnemer<br/>
-Voor Order: Menu > Financieel > Kies administratie > Open order<br/>
-Voor Intake: Menu > Energie besparing > Intakes > Open intake<br/>
-Voor Taak: Menu > Taken > Open taak<br/>
-Voor Notities: Menu > Taken > Notities (pijltje achter taken in menu) > Open notitie<br/>
-Voor Woningdossier: Menu > Energiebesparing > Woningdossiers > Open woningdossier<br/>
-Voor Maatregel: Menu > Energiebesparing > Maatregelen > Open maatregel<br/>`}
-                                data-for={'tooltip-new-document'}
+                                data-tooltip-content={`Deze pagina is voor overzichten van documenten.
+Het uploaden van documenten kan alleen vanaf de pagina waarvoor je wilt uploaden.
+Let op: Deze pagina's zijn via individuele contacten allemaal ook bereikbaar vanaf: Menu > Contacten > Open contact > Groene knoppen rechts op de pagina scherm
+Voor Contacten: Menu > Contacten > Open contact
+Voor Groepen : Menu > Groepen beheer > Open groep
+Voor Administratie: Menu > Instellingen > Administraties
+Voor Campagne: Menu > Marketing > Open campagne
+Voor Kans : Menu > Energie besparing > Kansen > Open kans
+Voor Offerteverzoek : Menu > Energie besparing > Kansacties > Open verzoek
+Voor Project : Menu > Projecten > Open project
+Voor Deelnemer Project: Menu > Projecten > Open project > Open deelnemer
+Voor Order: Menu > Financieel > Kies administratie > Open order
+Voor Intake: Menu > Energie besparing > Intakes > Open intake
+Voor Taak: Menu > Taken > Open taak
+Voor Notities: Menu > Taken > Notities (pijltje achter taken in menu) > Open notitie
+Voor Woningdossier: Menu > Energiebesparing > Woningdossiers > Open woningdossier
+Voor Maatregel: Menu > Energiebesparing > Maatregelen > Open maatregel`}
+                                data-tooltip-id={'tooltip-new-document'}
                             />
-                            <ReactTooltip
+                            <Tooltip
                                 id={'tooltip-new-document'}
-                                effect="float"
+                                float={true}
                                 place="bottom"
-                                multiline={true}
-                                aria-haspopup="true"
+                                disableStyleInjection="core"
                             />
                         </span>
                     )}

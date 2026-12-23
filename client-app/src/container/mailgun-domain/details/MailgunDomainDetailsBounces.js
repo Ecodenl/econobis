@@ -10,7 +10,7 @@ import ButtonText from '../../../components/button/ButtonText';
 import InputText from '../../../components/form/InputText';
 import Modal from '../../../components/modal/Modal';
 import { FaInfoCircle } from 'react-icons/fa';
-import ReactTooltip from 'react-tooltip';
+import { Tooltip } from 'react-tooltip';
 
 export default function MailgunDomainDetailsBounces({ mailgunDomainId }) {
     const [isLoading, setLoading] = useState(true);
@@ -116,21 +116,15 @@ export default function MailgunDomainDetailsBounces({ mailgunDomainId }) {
                     <FaInfoCircle
                         color={'blue'}
                         size={'15px'}
-                        data-tip={
-                            'Deze lijst toont e-mailadressen waar Mailgun geen e-mail kon bezorgen.' +
-                            '<br>Mailgun stuurt geen e-mail meer aan dit adres, om jouw e-mail reputatie te beschermen.' +
-                            '<br>Als je een regel uit deze lijst verwijdert d.m.v. het prullenbakje stuurt Mailgun weer e-mail aan dit adres.' +
-                            '<br>Let op: Doe dit alleen bij e-mailadressen waarvan je weet dat ze weer bereikbaar zijn!'
+                        data-tooltip-content={
+                            'Deze lijst toont e-mailadressen waar Mailgun geen e-mail kon bezorgen.\n' +
+                            'Mailgun stuurt geen e-mail meer aan dit adres, om jouw e-mail reputatie te beschermen.\n' +
+                            'Als je een regel uit deze lijst verwijdert d.m.v. het prullenbakje stuurt Mailgun weer e-mail aan dit adres.\n' +
+                            'Let op: Doe dit alleen bij e-mailadressen waarvan je weet dat ze weer bereikbaar zijn!'
                         }
-                        data-for={`tooltip-note`}
+                        data-tooltip-id={`tooltip-note`}
                     />
-                    <ReactTooltip
-                        id={`tooltip-note`}
-                        effect="float"
-                        place="right"
-                        multiline={true}
-                        aria-haspopup="true"
-                    />
+                    <Tooltip id={`tooltip-note`} float={true} place="right" disableStyleInjection="core" />
                 </span>
                 <a role="button" className="pull-right" onClick={() => setShowNew(true)}>
                     <Icon size={14} icon={plus} />

@@ -22,21 +22,9 @@ class SecurityHeaders
 //        $response->headers->set('Content-Security-Policy',
 //            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' https://*.econobis.nl;  object-src 'none'; frame-ancestors 'none';"
 //        );
-        $connectSrc = "'self' https://*.econobis.nl";
-        if (app()->environment('local')) {
-            // Lokale ontwikkeling: de frontend kan vanaf een andere host/poort dan APP_URL worden geopend.
-            $localOrigins = [
-                rtrim(config('app.url'), '/'),
-                'http://localhost:*',
-                'http://127.0.0.1:*',
-                'http://econobis.test:*',
-                'http://econobisklantportaal.test:*',
-            ];
-            $connectSrc .= ' ' . implode(' ', array_unique($localOrigins));
-        }
-        $response->headers->set('Content-Security-Policy',
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src {$connectSrc}; object-src 'none'; frame-ancestors 'none';"
-        );
+		$response->headers->set('Content-Security-Policy',
+			"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' https://*.econobis.nl; object-src 'none'; frame-ancestors 'none';"
+		);
         $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'DENY');

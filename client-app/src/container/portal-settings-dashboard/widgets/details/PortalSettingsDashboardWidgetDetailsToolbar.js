@@ -27,7 +27,13 @@ class PortalSettingsDashboardWidgetDetailsToolbar extends Component {
         let { portalSettingsDashboardWidget, permissions, navigate } = this.props;
         let { id, title, codeRef } = portalSettingsDashboardWidget;
 
-        const staticWidgets = ['over-ons', 'project-schrijf-je-in', 'huidige-deelnames', 'groepen-beheer'];
+        const staticWidgets = [
+            'over-ons',
+            'project-schrijf-je-in',
+            'huidige-deelnames',
+            'energiegemeenschap-schrijf-je-in',
+            'groepen-beheer',
+        ];
 
         return (
             <div className="row">

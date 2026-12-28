@@ -18,7 +18,8 @@ import { FaFileDownload } from 'react-icons/all';
 import ErrorPage from '../../../components/general/ErrorPage';
 import moment from 'moment';
 
-function ProjectDetails({ match }) {
+function ProjectDetails({ match, location }) {
+    const backLink = location?.state?.backLink || '/inschrijven-projecten';
     const { setCurrentThemeSettings } = useContext(ThemeSettingsContext);
     const { currentSelectedContact } = useContext(PortalUserContext);
     const [project, setProject] = useState({});
@@ -113,7 +114,7 @@ function ProjectDetails({ match }) {
                     <div className="content-container w-container">
                         <Row>
                             <ButtonGroup aria-label="project-details" className="w-button-group-left">
-                                <Link to={`/inschrijven-projecten`}>
+                                <Link to={backLink}>
                                     <Button className={'w-button'} size="sm">
                                         Ga terug
                                     </Button>
@@ -166,7 +167,7 @@ function ProjectDetails({ match }) {
                         <Row>
                             <Col>
                                 <ButtonGroup className="float-right">
-                                    <Link to={`/inschrijven/${project.id}`}>
+                                    <Link to={{ pathname: `/inschrijven/${project.id}`, state: { backLink } }}>
                                         <Button className={'w-button'} size="sm">
                                             Ga naar inschrijven
                                         </Button>

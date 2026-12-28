@@ -14,6 +14,7 @@ const CampaignNew = props => {
     const {
         name,
         description,
+        administrationId,
         startDate,
         endDate,
         statusId,
@@ -34,6 +35,14 @@ const CampaignNew = props => {
                     onChangeAction={props.handleInputChange}
                     required={'required'}
                     error={props.errors.name}
+                />
+                <InputSelect
+                    label={'Administratie'}
+                    size={'col-sm-6'}
+                    name={'administrationId'}
+                    options={props.administrations}
+                    value={administrationId}
+                    onChangeAction={props.handleInputChange}
                 />
             </div>
 

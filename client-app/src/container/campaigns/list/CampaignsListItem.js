@@ -44,7 +44,7 @@ class CampaignsListItem extends Component {
     }
 
     render() {
-        const { id, number, startDate, endDate, name, type, status, amountResponses } = this.props;
+        const { id, number, startDate, endDate, name, administrationName, type, status, amountResponses } = this.props;
         return (
             <tr
                 className={this.state.highlightRow}
@@ -56,6 +56,7 @@ class CampaignsListItem extends Component {
                 <td>{startDate ? moment(startDate).format('L') : ''}</td>
                 <td>{endDate ? moment(endDate).format('L') : ''}</td>
                 <td>{name}</td>
+                <td>{administrationName}</td>
                 <td>{type}</td>
                 <td>{status}</td>
                 <td>{amountResponses}</td>

@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import moment from 'moment';
 import validator from 'validator';
 import { isEmpty } from 'lodash';
+import { connect } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 import CampaignNewToolbar from './CampaignNewToolbar';
@@ -25,6 +26,7 @@ class CampaignNewApp extends Component {
             campaign: {
                 name: '',
                 description: '',
+                administrationId: '',
                 startDate: '',
                 endDate: '',
                 statusId: '',
@@ -144,6 +146,7 @@ class CampaignNewApp extends Component {
                                     <CampaignNew
                                         campaign={this.state.campaign}
                                         errors={this.state.errors}
+                                        administrations={this.props.administrations}
                                         handleInputChange={this.handleInputChange}
                                         handleInputChangeDate={this.handleInputChangeDate}
                                         handleMeasureCategoryIds={this.handleMeasureCategoryIds}
@@ -161,4 +164,10 @@ class CampaignNewApp extends Component {
     }
 }
 
-export default CampaignNewAppWrapper;
+const mapStateToProps = state => {
+    return {
+        administrations: state.meDetails.administrations,
+    };
+};
+
+export default connect(mapStateToProps)(CampaignNewAppWrapper);

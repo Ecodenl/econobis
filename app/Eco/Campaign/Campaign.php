@@ -2,6 +2,7 @@
 
 namespace App\Eco\Campaign;
 
+use App\Eco\Administration\Administration;
 use App\Eco\Contact\Contact;
 use App\Eco\Document\Document;
 use App\Eco\EmailTemplate\EmailTemplate;
@@ -33,6 +34,16 @@ class Campaign extends Model
     protected $guarded = [
 
     ];
+
+    public function newEloquentBuilder($query)
+    {
+        return new CampaignBuilder($query);
+    }
+
+    public function administration()
+    {
+        return $this->belongsTo(Administration::class);
+    }
 
     public function intakes()
     {

@@ -10,6 +10,7 @@ namespace App\Http\RequestQueries\Campaign\Grid;
 
 use App\Eco\Campaign\Campaign;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class RequestQuery extends \App\Helpers\RequestQuery\RequestQuery
 {
@@ -25,7 +26,11 @@ class RequestQuery extends \App\Helpers\RequestQuery\RequestQuery
 
     protected function baseQuery()
     {
-        return Campaign::query()
-            ->select('campaigns.*');
+        $user = Auth::user();
+
+        $baseQuery = Campaign::query()->select('campaigns.*');
+        $baseQuery->whereAdministrationIds($user);
+
+        return $baseQuery;
     }
 }

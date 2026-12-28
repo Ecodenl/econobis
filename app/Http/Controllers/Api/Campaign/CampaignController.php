@@ -34,13 +34,20 @@ use Illuminate\Support\Facades\Log;
 class CampaignController extends ApiController
 {
 
+    private function authorizeCampaignAdministration(Campaign $campaign)
+    {
+        if ($campaign->administration_id && !in_array($campaign->administration_id, Auth::user()->administrations()->pluck('administrations.id')->toArray())) {
+            abort(403);
+        }
+    }
+
     public function grid(RequestQuery $requestQuery)
     {
         $this->authorize('view', Campaign::class);
 
         $campaigns = $requestQuery->get();
 
-        $campaigns->load(['type', 'status', 'responses']);
+        $campaigns->load(['type', 'status', 'responses', 'administration']);
 
         return GridCampaign::collection($campaigns)
             ->additional(['meta' => [
@@ -52,8 +59,10 @@ class CampaignController extends ApiController
     public function show(Campaign $campaign)
     {
         $this->authorize('view', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->load([
+            'administration',
             'measureCategories',
             'opportunityActions',
             'status',
@@ -87,6 +96,9 @@ class CampaignController extends ApiController
 
     public function intakes(Campaign $campaign)
     {
+        $this->authorize('view', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
+
         $intakes = $campaign->intakes()->paginate(10);
         $intakes->load([
             'contact',
@@ -98,6 +110,9 @@ class CampaignController extends ApiController
 
     public function opportunities(Campaign $campaign)
     {
+        $this->authorize('view', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
+
         $opportunities = $campaign->opportunities()->paginate(10);
         $opportunities->load([
             'measureCategory',
@@ -116,6 +131,7 @@ class CampaignController extends ApiController
         $data = $requestInput
             ->string('name')->validate('required')->next()
             ->string('description')->onEmpty(null)->next()
+            ->integer('administrationId')->validate('nullable|exists:administrations,id')->onEmpty(null)->alias('administration_id')->next()
             ->string('startDate')->validate('date')->onEmpty(null)->alias('start_date')->next()
             ->string('endDate')->validate('date')->onEmpty(null)->alias('end_date')->next()
             ->integer('statusId')->validate('exists:campaign_status,id')->onEmpty(null)->alias('status_id')->next()
@@ -126,6 +142,16 @@ class CampaignController extends ApiController
 
         $campaign = new Campaign();
         $campaign->fill($data);
+
+        if ($campaign->administration_id) {
+            abort_unless(
+                Auth::user()->administrations()
+                    ->whereKey($campaign->administration_id)
+                    ->exists(),
+                403
+            );
+        }
+
         $campaign->save();
 
         $measureCategoryIds = explode(',', $request->measureCategoryIds);
@@ -150,11 +176,13 @@ class CampaignController extends ApiController
     public function update(Request $request, RequestInput $requestInput, Campaign $campaign)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $data = $requestInput
             ->string('name')->validate('required')->next()
             ->string('number')->validate('required')->next()
             ->string('description')->onEmpty(null)->next()
+            ->integer('administrationId')->validate('nullable|exists:administrations,id')->onEmpty(null)->alias('administration_id')->next()
             ->string('startDate')->validate('nullable|date')->onEmpty(null)->alias('start_date')->next()
             ->string('endDate')->validate('nullable|date')->onEmpty(null)->alias('end_date')->next()
             ->integer('statusId')->validate('exists:campaign_status,id')->onEmpty(null)->alias('status_id')->next()
@@ -180,6 +208,16 @@ class CampaignController extends ApiController
         $campaign->opportunityActions()->sync($opportunityActionIds);
 
         $campaign->fill($data);
+
+        if ($campaign->isDirty('administration_id') && $campaign->administration_id) {
+            abort_unless(
+                Auth::user()->administrations()
+                    ->whereKey($campaign->administration_id)
+                    ->exists(),
+                403
+            );
+        }
+
         $campaign->save();
 
         return FullCampaign::make($campaign->fresh());
@@ -187,6 +225,7 @@ class CampaignController extends ApiController
     public function updateInspection(Request $request, RequestInput $requestInput, Campaign $campaign)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $data = $requestInput
             ->integer('inspectionPlannedMailboxId')->validate('nullable|exists:mailboxes,id')->alias('inspection_planned_mailbox_id')->next()
@@ -209,6 +248,7 @@ class CampaignController extends ApiController
     public function updateWorkflowSetting(Request $request, RequestInput $requestInput, Campaign $campaign)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $data = $requestInput
             ->integer('defaultWorkflowMailboxId')->validate('nullable|exists:mailboxes,id')->alias('default_workflow_mailbox_id')->next()
@@ -225,6 +265,7 @@ class CampaignController extends ApiController
     public function destroy(Campaign $campaign)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         try {
             DB::beginTransaction();
@@ -248,6 +289,7 @@ class CampaignController extends ApiController
     public function attachResponse(Campaign $campaign, Contact $contact)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaignResponse = new CampaignResponse([
             'campaign_id' => $campaign->id,
@@ -260,6 +302,7 @@ class CampaignController extends ApiController
     public function detachResponse(Campaign $campaign, Contact $contact)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->responses()->where('contact_id', $contact->id)->delete();
         $campaign->save();
@@ -268,6 +311,7 @@ class CampaignController extends ApiController
     public function attachOrganisation(Campaign $campaign, Organisation $organisation)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->organisations()->attach($organisation);
     }
@@ -275,6 +319,7 @@ class CampaignController extends ApiController
     public function detachOrganisation(Campaign $campaign, Organisation $organisation)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->organisations()->detach($organisation);
     }
@@ -282,6 +327,7 @@ class CampaignController extends ApiController
     public function attachCoach(Campaign $campaign, Contact $coach)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->coaches()->attach($coach);
     }
@@ -289,6 +335,7 @@ class CampaignController extends ApiController
     public function detachCoach(Campaign $campaign, Contact $coach)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->coaches()->detach($coach);
     }
@@ -296,6 +343,7 @@ class CampaignController extends ApiController
     public function attachProjectManager(Campaign $campaign, Contact $projectManager)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->projectManagers()->attach($projectManager);
     }
@@ -303,6 +351,7 @@ class CampaignController extends ApiController
     public function detachProjectManager(Campaign $campaign, Contact $projectManager)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->projectManagers()->detach($projectManager);
     }
@@ -310,6 +359,7 @@ class CampaignController extends ApiController
     public function attachExternalParty(Campaign $campaign, Contact $externalParty)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->externalParties()->attach($externalParty);
     }
@@ -317,27 +367,34 @@ class CampaignController extends ApiController
     public function detachExternalParty(Campaign $campaign, Contact $externalParty)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->externalParties()->detach($externalParty);
     }
 
     public function peek()
     {
-//        $this->authorize('view', Campaign::class);
+        $this->authorize('view', Campaign::class);
 
-        $teamContactIds = Auth::user()->getTeamContactIds();
+        $user = Auth::user();
+        $campaignsQuery = Campaign::query()->whereAdministrationIds($user);
+
+        $teamContactIds = $user->getTeamContactIds();
         if ($teamContactIds){
-            $campaigns = Campaign::whereHas('intakes', function($query) use($teamContactIds){
+            $campaignsQuery->whereHas('intakes', function($query) use($teamContactIds){
                 $query->whereIn('contact_id', $teamContactIds);
-            })->orderBy('id')->get();
-        }else{
-            $campaigns = Campaign::orderBy('id')->get();
+            });
         }
+
+        $campaigns = $campaignsQuery->orderBy('id')->get();
 
         return CampaignPeek::collection($campaigns);
     }
     public function workflowStatuses(Campaign $campaign, $workflowForType = null)
     {
+        $this->authorize('view', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
+
         if($workflowForType === 'opportunity'){
             $existingOpportunityStatusIds = $campaign->campaignWorkflows()->get()->pluck('opportunity_status_id')->toArray();
             Log::info($existingOpportunityStatusIds);
@@ -354,9 +411,16 @@ class CampaignController extends ApiController
 
     public function peekNotFinished()
     {
-//        $this->authorize('view', Campaign::class);
+        $this->authorize('view', Campaign::class);
 
-        $campaigns = Campaign::whereNull('status_id')->orWhere('status_id', '!=', Campaign::STATUS_CLOSED)->orderBy('id')->get();
+        $campaigns = Campaign::query()
+            ->whereAdministrationIds(Auth::user())
+            ->where(function ($query) {
+                $query->whereNull('status_id')
+                    ->orWhere('status_id', '!=', Campaign::STATUS_CLOSED);
+            })
+            ->orderBy('id')
+            ->get();
 
         return CampaignPeek::collection($campaigns);
     }
@@ -364,6 +428,7 @@ class CampaignController extends ApiController
     public function associateOwner(Campaign $campaign, User $user)
     {
         $this->authorize('manage', Campaign::class);
+        $this->authorizeCampaignAdministration($campaign);
 
         $campaign->ownedBy()->associate($user);
         $campaign->save();

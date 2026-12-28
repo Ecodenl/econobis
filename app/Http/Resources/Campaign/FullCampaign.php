@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Campaign;
 
 use App\Eco\Contact\Contact;
+use App\Http\Resources\Administration\FullAdministration;
 use App\Http\Resources\Contact\FullInspectionPerson;
 use App\Http\Resources\Document\FullDocument;
 use App\Http\Resources\GenericResource;
@@ -28,6 +29,8 @@ class FullCampaign extends JsonResource
             'name' => $this->name,
             'number' => $this->number,
             'description' => $this->description,
+            'administrationId' => $this->administration_id,
+            'administration' => FullAdministration::make($this->whenLoaded('administration')),
             'startDate' => $this->start_date,
             'endDate' => $this->end_date,
             'createdAt' => $this->created_at,

@@ -22,11 +22,13 @@ function CampaignFormEdit({
     types,
     measureCategories,
     opportunityActions,
+    administrations,
 }) {
     // todo WM: opschonen inspection* velden
     const [formState, setFormState] = useState({
         ...campaign,
         description: campaign.description || '',
+        administrationId: campaign.administration?.id || campaign.administrationId || '',
         statusId: campaign.status?.id || '',
         typeId: campaign.type?.id || '',
         measureCategoryIds: campaign.measureCategories?.map(item => item.id).join(','),
@@ -131,6 +133,17 @@ function CampaignFormEdit({
                     error={errors.name}
                 />
                 <InputText label={'Campagnenummer'} name={'number'} value={formState.number} readOnly={true} />
+            </div>
+
+            <div className="row">
+                <InputSelect
+                    label={'Administratie'}
+                    size={'col-sm-6'}
+                    name={'administrationId'}
+                    options={administrations}
+                    value={formState.administrationId}
+                    onChangeAction={handleInputChange}
+                />
             </div>
 
             <div className="row">
@@ -255,6 +268,7 @@ const mapStateToProps = state => {
         types: state.systemData.campaignTypes,
         measureCategories: state.systemData.measureCategories,
         opportunityActions: state.systemData.opportunityActions,
+        administrations: state.meDetails.administrations,
     };
 };
 

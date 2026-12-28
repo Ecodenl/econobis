@@ -20,6 +20,8 @@ class GridCampaign extends JsonResource
             'startDate' => $this->start_date,
             'endDate' => $this->end_date,
             'name' => $this->name,
+            'administrationId' => $this->administration_id,
+            'administrationName' => optional($this->whenLoaded('administration'))->name,
             'type' => optional($this->whenLoaded('type'))->name,
             'status' => optional($this->whenLoaded('status'))->name,
             'amountResponses' => count($this->responses),

@@ -77,10 +77,11 @@ class CampaignsList extends Component {
                             <DataTableHeadTitle title={'Nummer'} width={'10%'} />
                             <DataTableHeadTitle title={'Begindatum'} width={'10%'} />
                             <DataTableHeadTitle title={'Einddatum'} width={'10%'} />
-                            <DataTableHeadTitle title={'Naam'} width={'20%'} />
-                            <DataTableHeadTitle title={'Type'} width={'20%'} />
+                            <DataTableHeadTitle title={'Naam'} width={'18%'} />
+                            <DataTableHeadTitle title={'Administratie'} width={'14%'} />
+                            <DataTableHeadTitle title={'Type'} width={'12%'} />
                             <DataTableHeadTitle title={'Status'} width={'10%'} />
-                            <DataTableHeadTitle title={'Aantal responses'} width={'14%'} />
+                            <DataTableHeadTitle title={'Aantal responses'} width={'10%'} />
                             <DataTableHeadTitle title={''} width={'6%'} />
                         </tr>
                     </DataTableHead>

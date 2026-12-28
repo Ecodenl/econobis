@@ -1,5 +1,5 @@
 import React from 'react';
-import MoneyPresenter from '../../../../../../../customer-portal-app/src/helpers/MoneyPresenter';
+import MoneyPresenter from '../../../../../helpers/MoneyPresenter';
 
 const ParticipantView = props => {
     const {

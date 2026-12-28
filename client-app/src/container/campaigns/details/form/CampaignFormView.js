@@ -11,6 +11,7 @@ const CampaignFormView = ({
         name,
         number,
         description,
+        administration,
         startDate,
         endDate,
         status,
@@ -27,6 +28,10 @@ const CampaignFormView = ({
             <div className="row" onClick={switchToEdit}>
                 <ViewText label={'Naam'} value={name} />
                 <ViewText label={'Campagne nummer'} value={number} />
+            </div>
+
+            <div className="row" onClick={switchToEdit}>
+                <ViewText label={'Administratie'} value={administration ? administration.name : ''} />
             </div>
 
             <div className="row" onClick={switchToEdit}>
